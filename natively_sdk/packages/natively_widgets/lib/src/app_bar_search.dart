@@ -333,7 +333,7 @@ class _AppBarSearchElement extends NativeControlElement {
       if (_results case final NativeHostElement results)
         'resultsRoot': NativeValue.int(results.nativeId.value),
       if (style?.color != null)
-        'queryColor': NativeValue.color(style!.color!.value),
+        'queryColor': NativeValue.fromColor(style!.color!),
       if (style?.fontFamily != null)
         'queryFontFamily': NativeValue.string(style!.fontFamily!),
       if (style?.fontSize != null)

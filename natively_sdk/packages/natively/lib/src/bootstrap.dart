@@ -484,6 +484,7 @@ class NativelySession {
           datePickerVersion: rootElement.datePickerVersion,
           floatingDialogVersion: rootElement.floatingDialogVersion,
           stockDialogVersion: rootElement.stockDialogVersion,
+          colorSnapshotService: rootElement.colorSnapshotService,
 
           child: _NativelyRootScope(
             mediaQueryData: data,
@@ -849,6 +850,7 @@ void _runApp(Widget app) {
     datePickerVersion: bindings.datePickerVersion?.call() ?? 0,
     floatingDialogVersion: bindings.floatingDialogVersion?.call() ?? 0,
     stockDialogVersion: bindings.stockDialogVersion?.call() ?? 0,
+    colorSnapshotService: FfiColorSnapshotService(bindings: bindings),
 
     child: _NativelyRootScope(
       mediaQueryData: initialMediaQuery,

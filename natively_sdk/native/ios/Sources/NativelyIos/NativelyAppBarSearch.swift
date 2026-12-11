@@ -139,7 +139,7 @@ final class NativelyAppBarSearch: UIView, UISearchControllerDelegate, UISearchBa
         case ("hidesSearchBarWhenScrolling", .boolValue): return true
         case ("searchPlacement", .stringValue(let value)): return value == "appBar"
         case ("searchEntry", .stringValue(let value)): return ["icon", "field", "none"].contains(value)
-        case ("queryColor", .colorValue): return true
+        case ("queryColor", .colorValue), ("queryColor", .extendedColorValue): return true
         case ("resultsRoot", .intValue(let id)): return id > 0
         case ("selectionBase", .intValue(let n)), ("selectionExtent", .intValue(let n)),
              ("composingStart", .intValue(let n)), ("composingEnd", .intValue(let n)): return n >= -1 && n <= Int32.max
@@ -279,7 +279,7 @@ final class NativelyAppBarSearch: UIView, UISearchControllerDelegate, UISearchBa
         }
         if case .stringValue(let hint)? = next["hintText"] { controller.searchBar.placeholder = hint }
         else { controller.searchBar.placeholder = nil }
-        if case .colorValue(let color)? = next["queryColor"] { editor.textColor = NativelyTextStyleResolver.resolveColor(color) }
+        if let color = next["queryColor"]?.uiColor { editor.textColor = color }
         else { editor.textColor = nil }
 
         entryItem.accessibilityLabel = controller.searchBar.placeholder

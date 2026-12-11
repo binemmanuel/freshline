@@ -48,6 +48,9 @@ extension NativelyIosHost {
     }
 
     private func hasOnlyNormalBlurStyles(_ serialized: String) -> Bool {
+        if serialized.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("[") {
+            return Self.decodeColorShadows(serialized) != nil
+        }
         return serialized.split(separator: ";").allSatisfy { record in
             let fields = record.split(separator: ",")
             guard fields.count >= 4 else { return false }
@@ -84,6 +87,8 @@ extension NativelyIosHost {
     }
 
     func validatePropertyType(viewType: String?, name: String, value: NativelyValue) -> Bool {
+        if viewType == "AppBarIconButton", name == "buttonBackground",
+           value.colorDescription?.canBeViewTint == false { return false }
         if name == "nativeTheme", ["NavigationBar", "NavigationShell", "AppBar", "UIView"].contains(viewType ?? "") {
             if value == .nullValue { return true }
             guard case .stringValue(let encoded) = value else { return false }
@@ -117,6 +122,9 @@ extension NativelyIosHost {
         }
         if viewType == "GlassContainer" {
             #if canImport(UIKit)
+            if name == "glassForegroundBlur", natively_ios_glass_morph_version() == 1 {
+                return value == .boolValue(true) || value == .nullValue
+            }
             if name == "glassAppearance" {
                 if case .stringValue(let value) = value {
                     return NativelyGlassAppearance.decode(value) != nil
@@ -127,6 +135,9 @@ extension NativelyIosHost {
             return false
         }
         if viewType == "GlassGroup" {
+            if name == "glassMorph", natively_ios_glass_morph_version() == 1 {
+                return value == .boolValue(true) || value == .nullValue
+            }
             guard name == "glassSpacing" else { return false }
             if case .doubleValue(let distance) = value { return distance.isFinite && distance >= 0 }
             return value == .nullValue
@@ -192,7 +203,7 @@ extension NativelyIosHost {
             if name == "buttonIOSBarForegroundColor" {
                 if case .nullValue = value { return true }
                 guard #available(iOS 26.0, *) else { return false }
-                if case .colorValue = value { return true }
+                if value.isColorValue { return true }
                 return false
             }
             if name == "buttonIOSBarSharesBackground" || name == "buttonIOSBarProminent" {
@@ -283,7 +294,7 @@ extension NativelyIosHost {
                        "fontStyle", "textDirection"].contains(field) else { return false }
                 if case .nullValue = value { return true }
                 switch (field, value) {
-                case ("text", .stringValue), ("fontFamily", .stringValue), ("textColor", .colorValue):
+                case ("text", .stringValue), ("fontFamily", .stringValue), ("textColor", .colorValue), ("textColor", .extendedColorValue):
                     return true
                 case ("fontSize", .doubleValue(let size)):
                     return size.isFinite && size > 0 && size <= 4096
@@ -302,7 +313,7 @@ extension NativelyIosHost {
         #endif
         switch name {
         case "backgroundColor":
-            if case .colorValue = value { return true }
+            if value.isColorValue { return true }
             if case .nullValue = value { return true }
 
         case "opacity":
@@ -326,7 +337,7 @@ extension NativelyIosHost {
 
         case "textColor":
             if viewType == nil || viewType == "NativeParagraph" || viewType == "UILabel" || viewType == "UITextView" || viewType == "UITextField" || viewType == "NativelyTextView" {
-                if case .colorValue = value { return true }
+                if value.isColorValue { return true }
                 if case .nullValue = value { return true }
             }
 
@@ -428,7 +439,7 @@ extension NativelyIosHost {
             if case .nullValue = value { return true }
 
         case "borderColor":
-            if case .colorValue = value { return true }
+            if value.isColorValue { return true }
             if case .nullValue = value { return true }
 
         case "borderStyle":
@@ -436,7 +447,9 @@ extension NativelyIosHost {
             if case .nullValue = value { return true }
 
         case "borders":
-            if case .stringValue = value { return true }
+            if case .stringValue(let encoded) = value {
+                return !encoded.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("[") || Self.decodeColorBorders(encoded) != nil
+            }
             if case .nullValue = value { return true }
 
         case "borderRadius":
@@ -475,7 +488,13 @@ extension NativelyIosHost {
             if case .stringValue(let descriptor) = value { return isSupportedGradientDescriptor(descriptor) }
             if case .nullValue = value { return true }
 
-        case "gradientColors", "gradientStops":
+        case "gradientColors":
+            if case .stringValue(let encoded) = value {
+                return !encoded.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("[") || NativelyColor.decodeList(encoded) != nil
+            }
+            return value == .nullValue
+        case "gradientStops":
+
             if case .stringValue = value { return true }
             if case .nullValue = value { return true }
 
@@ -576,7 +595,7 @@ extension NativelyIosHost {
 
         case "placeholderColor":
             if viewType == nil || viewType == "UITextField" || viewType == "NativelyTextView" {
-                if case .colorValue = value { return true }
+                if value.isColorValue { return true }
                 if case .nullValue = value { return true }
             }
 
@@ -614,13 +633,13 @@ extension NativelyIosHost {
             if viewType == "UIView" {
                 switch value {
                 case .boolValue, .nullValue: return true
-                case .colorValue: return (10...11).contains(natively_ios_list_tile_version())
+                case .colorValue, .extendedColorValue: return (10...11).contains(natively_ios_list_tile_version())
                 default: return false
                 }
             }
             guard viewType == "NativeGroupedList", (10...11).contains(natively_ios_list_tile_version()) else { return false }
             switch value {
-            case .colorValue, .boolValue(false), .nullValue: return true
+            case .colorValue, .extendedColorValue, .boolValue(false), .nullValue: return true
             default: return false
             }
 
@@ -832,7 +851,7 @@ struct NativelyNativeMenu {
         func validateStyle(_ value: Any) throws {
             let style = try object(value, ["foregroundColor", "backgroundColor", "textStyle", "padding", "iconSize"])
             for key in ["foregroundColor", "backgroundColor"] where !(style[key] is NSNull) {
-                guard try integer(style[key]) <= UInt64(UInt32.max) else { try fail() }
+                guard let color = style[key], (try? NativelyColor.decodeRecord(color)) != nil else { try fail() }
             }
             try dimension(style["iconSize"])
             if !(style["padding"] is NSNull) {
@@ -883,12 +902,11 @@ struct NativelyNativeMenu {
                   let token = UInt64(text, radix: 16), token > 0, tokens.insert(token).inserted,
                   let label = row["label"] as? String, !label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { try fail() }
             let checked = row["checked"] is NSNull ? nil : try boolean(row["checked"])
-            let tint: UInt32?
+            let tint: NativelyColor?
             if row["iconColor"] is NSNull { tint = nil }
             else {
-                let value = try integer(row["iconColor"])
-                guard value <= UInt64(UInt32.max) else { try fail() }
-                tint = UInt32(value)
+                guard let value = row["iconColor"], let color = try? NativelyColor.decodeRecord(value) else { try fail() }
+                tint = color
             }
             var image: UIImage?
             if !(row["icon"] is NSNull) {

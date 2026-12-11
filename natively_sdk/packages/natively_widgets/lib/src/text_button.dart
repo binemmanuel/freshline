@@ -12,6 +12,7 @@ import 'attributed_text.dart';
 import 'borders.dart';
 import 'button.dart';
 import 'button_style.dart';
+import 'color_resolution.dart';
 import 'decorated_box.dart';
 import 'decoration.dart' show Clip, BoxDecoration;
 import 'directionality.dart';
@@ -490,7 +491,7 @@ class _TextButtonOverlay extends WidgetStateProperty<Color?> {
     // State colours without a fallback leave other states to the native default.
     final value = color;
     if (value == null) return null;
-    if (value.value == 0) return value;
+    if (!value.isAdaptiveColor && value.toARGB32() == 0) return value;
 
     final alpha =
         states.contains(WidgetState.pressed) ||
@@ -502,7 +503,7 @@ class _TextButtonOverlay extends WidgetStateProperty<Color?> {
 
     return alpha == null
         ? null
-        : Color((value.value & 0x00ffffff) | (alpha << 24));
+        : value.withValues(alpha: alpha / 255);
   }
 }
 
@@ -1523,7 +1524,7 @@ class _ConfiguredButtonElement extends NativeControlElement
     final systemFill = systemProminent
         ? barStyle!.fill == null
               ? (_isIOSSystemIcon ? next.properties['buttonBackground'] : null)
-              : NativeValue.color(barStyle.fill!.value)
+              : NativeValue.fromColor(barStyle.fill!)
         : null;
     if (prominent &&
         systemGlyph != null &&
@@ -2295,7 +2296,7 @@ class _ButtonConfiguration {
         if (iosStyle?.borderWidth != null)
           'buttonBorderWidth': NativeValue.double(iosStyle!.borderWidth!),
         if (iosStyle?.borderColor != null)
-          'buttonBorderColor': NativeValue.color(iosStyle!.borderColor!.value),
+          'buttonBorderColor': NativeValue.fromColor(iosStyle!.borderColor!),
         for (final group in [if (!composed) 'Foreground', 'Background'])
           for (final state in [
             'Disabled',
@@ -2310,7 +2311,7 @@ class _ButtonConfiguration {
                   state,
                 )
                 case final Color color)
-              'buttonIOS$group$state': NativeValue.color(color.value),
+              'buttonIOS$group$state': NativeValue.fromColor(color),
         if (iosControlSize != 0)
           'buttonIOSControlSize': NativeValue.int(iosControlSize),
         if (nativeIconMetrics) ...{
@@ -2329,13 +2330,13 @@ class _ButtonConfiguration {
           'buttonIconPlacement': NativeValue.int(request.iconPlacement),
           'buttonIconMirror': NativeValue.bool(request.iconMirror),
           if (iconColor != null)
-            'buttonIconColor': NativeValue.color(iconColor.value),
+            'buttonIconColor': NativeValue.fromColor(iconColor),
         },
         if (border != null) ...{
           'buttonBorderWidth': NativeValue.double(
             border.style == BorderStyle.none ? 0 : border.width,
           ),
-          'buttonBorderColor': NativeValue.color(border.color.value),
+          'buttonBorderColor': NativeValue.fromColor(border.color),
         },
         if (outline != null)
           'buttonShape': NativeValue.int(outline is StadiumBorder ? 2 : 1),
@@ -2356,10 +2357,10 @@ class _ButtonConfiguration {
         if (contentAlignment != null)
           'buttonVerticalAlignment': NativeValue.double(contentAlignment.y),
         if (background != null)
-          'buttonBackground': NativeValue.color(background.value),
-        if (overlay != null) 'buttonOverlay': NativeValue.color(overlay.value),
+          'buttonBackground': NativeValue.fromColor(background),
+        if (overlay != null) 'buttonOverlay': NativeValue.fromColor(overlay),
         if (!composed && effectiveStyle.color != null)
-          'textColor': NativeValue.color(effectiveStyle.color!.value),
+          'textColor': NativeValue.fromColor(effectiveStyle.color!),
         'buttonResolvedForeground': NativeValue.bool(
           foreground != null ||
               text?.style?.color != null ||

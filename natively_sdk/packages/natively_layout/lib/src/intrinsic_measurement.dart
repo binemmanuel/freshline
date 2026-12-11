@@ -333,6 +333,7 @@ class ConfiguredButtonMeasurementContext {
     this.nativeImageVersion = 0,
     this.decorationImageStretchVersion = 0,
     this.iosGlassVersion = 0,
+    this.iosGlassMorphVersion = 0,
     this.glassFallbackVersion = 0,
     this.paragraphMetricsVersion = 0,
     this.passiveAppBarActionsVersion = 0,
@@ -387,6 +388,7 @@ class ConfiguredButtonMeasurementContext {
   /// Independent native nine-grid decoration capability; zero means absent.
   final int decorationImageStretchVersion;
   final int iosGlassVersion;
+  final int iosGlassMorphVersion;
   final int glassFallbackVersion;
   final int paragraphMetricsVersion;
   final int passiveAppBarActionsVersion;
@@ -489,6 +491,7 @@ class ConfiguredButtonMeasurementContext {
       nativeImageVersion == other.nativeImageVersion &&
       decorationImageStretchVersion == other.decorationImageStretchVersion &&
       iosGlassVersion == other.iosGlassVersion &&
+      iosGlassMorphVersion == other.iosGlassMorphVersion &&
       glassFallbackVersion == other.glassFallbackVersion &&
       paragraphMetricsVersion == other.paragraphMetricsVersion &&
       passiveAppBarActionsVersion == other.passiveAppBarActionsVersion &&
@@ -539,6 +542,7 @@ class ConfiguredButtonMeasurementContext {
     nativeImageVersion,
     decorationImageStretchVersion,
     iosGlassVersion,
+    iosGlassMorphVersion,
     glassFallbackVersion,
     paragraphMetricsVersion,
     passiveAppBarActionsVersion,

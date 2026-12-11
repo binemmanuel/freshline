@@ -1,5 +1,10 @@
 import 'package:natively_foundation/natively_foundation.dart'
-    show objectRuntimeType;
+    show
+        Color,
+        ColorDescription,
+        ColorSnapshotService,
+        ColorSpace,
+        objectRuntimeType;
 import 'package:natively_framework/natively_framework.dart';
 import 'package:natively_layout/natively_layout.dart';
 import 'package:natively_native_model/natively_native_model.dart';
@@ -487,6 +492,7 @@ class NativeControlRoot extends SingleChildLayoutWidget {
     this.datePickerVersion = 0,
     this.floatingDialogVersion = 0,
     this.stockDialogVersion = 0,
+    this.colorSnapshotService,
   });
 
   /// Native process session identity, retained for this application root lifetime.
@@ -515,6 +521,7 @@ class NativeControlRoot extends SingleChildLayoutWidget {
   final int datePickerVersion;
   final int floatingDialogVersion;
   final int stockDialogVersion;
+  final ColorSnapshotService? colorSnapshotService;
 
   @override
   LayoutNode createLayoutNode() => _NativeRootLayout();
@@ -579,6 +586,7 @@ class NativeControlRootElement extends SingleChildLayoutElement {
       datePickerVersion = widget.datePickerVersion,
       floatingDialogVersion = widget.floatingDialogVersion,
       stockDialogVersion = widget.stockDialogVersion,
+      colorSnapshotService = widget.colorSnapshotService,
       super(widget) {
     navigationSessionEpoch = widget.navigationSessionEpoch;
     if (navigationSessionEpoch != null && navigationSessionEpoch! <= 0) {
@@ -614,6 +622,7 @@ class NativeControlRootElement extends SingleChildLayoutElement {
   final int datePickerVersion;
   final int floatingDialogVersion;
   final int stockDialogVersion;
+  final ColorSnapshotService? colorSnapshotService;
   bool get supportsStandaloneListTile =>
       listTileVersion == 4 && measurementContext?.platform == 1 ||
       supportsUIKitPlainList ||
@@ -3961,8 +3970,86 @@ class NativeControlRootElement extends SingleChildLayoutElement {
     );
   }
 
+  /// Paint projection only: preserve original Dart values while adapting an old
+  /// host's integer-only boundary. No native read or measurement is performed.
+  Color colorForHost(Color color) {
+    final android = measurementContext?.platform == 2;
+    color = color.forColorPlatform(android: android);
+    if (color.requiresAndroidColorHost &&
+        (colorSnapshotService?.version ?? 0) < 2) {
+      throw UnsupportedError(
+        'Android native colors require color host capability 2. Rebuild the native host.',
+      );
+    }
+    if ((colorSnapshotService?.version ?? 0) >= 1) return color;
+    if (color.isAdaptiveColor && measurementContext?.platform != 2) {
+      throw UnsupportedError(
+        'Adaptive iOS colors require color host capability 1. Rebuild the native host.',
+      );
+    }
+    final numeric = color.isAdaptiveColor
+        ? color.resolveAndroidFallback()
+        : color;
+    return Color(numeric.withValues(colorSpace: ColorSpace.sRGB).toARGB32());
+  }
+
+  NativeValue _projectColorValue(NativeValue value) {
+    if (value is NativeColorDescriptionValue) {
+      return NativeValue.fromColor(colorForHost(value.value));
+    }
+    if (value is NativeAttributedTextValue &&
+        value.value.runs.any((run) => run.colorValue != null)) {
+      return NativeValue.attributedText(
+        NativeAttributedText(
+          text: value.value.text,
+          runs: [
+            for (final run in value.value.runs)
+              NativeTextRun(
+                start: run.start,
+                end: run.end,
+                fontSize: run.fontSize,
+                fontWeight: run.fontWeight,
+                fontStyle: run.fontStyle,
+                fontFamily: run.fontFamily,
+                color: run.colorValue == null
+                    ? run.color
+                    : ((colorSnapshotService?.version ?? 0) < 1
+                          ? colorForHost(run.colorValue!).toARGB32()
+                          : null),
+                colorValue:
+                    run.colorValue == null ||
+                        (colorSnapshotService?.version ?? 0) < 1
+                    ? null
+                    : colorForHost(run.colorValue!),
+              ),
+          ],
+        ),
+      );
+    }
+    return value;
+  }
+
   Map<String, NativeValue> _projectedProperties(NativeHostElement element) {
-    final properties = element.properties;
+    if (measurementContext?.platform != 2 &&
+        ['UIButton', 'AppBarIconButton'].contains(element.viewType.value)) {
+      for (final name in [
+        'textColor',
+        'buttonIconColor',
+        if (element.viewType.value == 'AppBarIconButton') 'buttonBackground',
+      ]) {
+        final value = element.properties[name];
+        if (value is NativeColorDescriptionValue &&
+            !value.value.forColorPlatform(android: false).canBeIOSViewTint) {
+          throw UnsupportedError(
+            'A transformed IOSSystemColor.tintColor cannot define a button tint that it resolves from. Resolve an explicit numeric snapshot or use an alpha-only withValues change.',
+          );
+        }
+      }
+    }
+    final properties = {
+      for (final entry in element.properties.entries)
+        entry.key: _projectColorValue(entry.value),
+    };
     if (isIndexedStackBranchVisible(element, localProjection: true)) {
       return properties;
     }

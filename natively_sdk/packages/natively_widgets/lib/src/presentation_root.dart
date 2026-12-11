@@ -180,7 +180,7 @@ class _PresentationElement extends NativeControlElement {
   Map<String, NativeValue> get properties => {
     ...super.properties,
     if (_surfaceOwner?.isActive == true && _scaffoldSurface != null)
-      'backgroundColor': NativeColorValue(_scaffoldSurface!.value),
+      'backgroundColor': NativeValue.fromColor(_scaffoldSurface!),
     'nativeTheme': ?_stockAlertTheme,
   };
 

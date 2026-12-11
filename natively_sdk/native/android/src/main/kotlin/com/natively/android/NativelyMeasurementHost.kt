@@ -508,7 +508,7 @@ object NativelyMeasurementHost {
             } else require(selector.isEmpty() && scalar == 0 && weight == 0L && !mirror)
         }
         require(iconSize == -1.0 || iconScale == 1.0)
-        fun color(name: String) = (properties[name] as? NativelyValue.ColorValue)?.argb?.toInt()
+        fun color(name: String) = properties[name].paintArgb(context)
         fun nonnegative(name: String): Double? = (properties[name] as? NativelyValue.DoubleValue)?.value?.also {
             require(it.isFinite() && it >= 0 && it * current.density <= 0x3fffffff)
         }
@@ -518,11 +518,11 @@ object NativelyMeasurementHost {
         return ButtonConfiguration(title, size, scale, weight.toInt(), style.toInt(),
             if (properties.containsKey("buttonFontFamily")) string("buttonFontFamily") else null,
             direction.toInt(), alignment.toInt(), brightness.toInt(),
-            (properties["textColor"] as? NativelyValue.ColorValue)?.argb?.toInt(),
+            properties["textColor"].paintArgb(context),
             if (properties.containsKey("semanticsLabel")) string("semanticsLabel") else null, padding,
             (properties["buttonResolvedForeground"] as? NativelyValue.BoolValue)?.value ?: false,
-            (properties["buttonBackground"] as? NativelyValue.ColorValue)?.argb?.toInt(),
-            (properties["buttonOverlay"] as? NativelyValue.ColorValue)?.argb?.toInt(), vertical.toInt(), attributed,
+            properties["buttonBackground"].paintArgb(context),
+            properties["buttonOverlay"].paintArgb(context), vertical.toInt(), attributed,
             tag, selector, scalar, iconSize, gap, placement, mirror, color("buttonIconColor"),
             nonnegative("buttonBorderWidth"), color("buttonBorderColor"), 0, 0.0,
             (properties["buttonClip"] as? NativelyValue.BoolValue)?.value ?: false,
@@ -535,7 +535,7 @@ object NativelyMeasurementHost {
             hasVisualSizing = properties.containsKey("buttonVisualInsetX") ||
                 properties.containsKey("buttonVisualInsetY"),
             nativeTheme = (properties["nativeTheme"] as? NativelyValue.StringValue)?.let {
-                requireNotNull(NativelyThemePalette.decode(it.value))
+                requireNotNull(NativelyThemePalette.decode(it.value, context))
             })
     }
 
@@ -599,7 +599,7 @@ object NativelyMeasurementHost {
         "buttonIconMetricsVersion", "buttonIconSizeScale", "buttonIconGap", "buttonBrightness", "nativeTheme"
     )
 
-    internal fun barItemConfiguration(properties: Map<String, NativelyValue>): ButtonConfiguration {
+    internal fun barItemConfiguration(properties: Map<String, NativelyValue>, context: Context? = NativelyAndroidHost.shared.context): ButtonConfiguration {
         require(properties.keys.all { it in barItemProperties })
         fun integer(name: String) = (properties[name] as? NativelyValue.IntValue)?.value
             ?: error("Missing $name")
@@ -631,13 +631,13 @@ object NativelyMeasurementHost {
         boolean("enabled")
         return ButtonConfiguration("", direction = direction,
             nativeTheme = (properties["nativeTheme"] as? NativelyValue.StringValue)?.let {
-                NativelyThemePalette.decode(it.value) ?: error("Invalid native theme")
+                NativelyThemePalette.decode(it.value, context) ?: error("Invalid native theme")
             },
-            foreground = (properties["textColor"] as? NativelyValue.ColorValue)?.argb?.toInt(),
+            foreground = properties["textColor"].paintArgb(context),
             semanticsLabel = (properties["semanticsLabel"] as? NativelyValue.StringValue)?.value,
             iconTag = tag, iconSelector = selector, iconCodePoint = scalar.toInt(),
             iconSize = size, iconMirror = mirror,
-            iconColor = (properties["buttonIconColor"] as? NativelyValue.ColorValue)?.argb?.toInt(),
+            iconColor = properties["buttonIconColor"].paintArgb(context),
             selected = (properties["buttonSelected"] as? NativelyValue.BoolValue)?.value ?: false,
             family = if (optional) 2 else 1, typographyVersion = if (optional) 1 else 0,
             fontSize = if (optional) 0.0 else 14.0, fontWeight = if (optional) 0 else 400,
@@ -662,7 +662,7 @@ object NativelyMeasurementHost {
             in strings -> value is NativelyValue.StringValue
             in integers -> value is NativelyValue.IntValue
             in numbers -> value is NativelyValue.DoubleValue
-            in colors -> value is NativelyValue.ColorValue
+            in colors -> value.isPaintColor
             in booleans -> value is NativelyValue.BoolValue
             else -> false
         }

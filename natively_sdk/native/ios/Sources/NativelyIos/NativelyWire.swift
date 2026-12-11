@@ -47,15 +47,17 @@ public struct NativelyTextRun: Equatable {
     public let fontWeight: UInt16
     public let fontStyle: UInt8
     public let color: UInt32?
+    public let colorValue: NativelyColor?
     public let fontFamily: String?
 
-    public init(start: UInt32, end: UInt32, fontSize: Double, fontWeight: UInt16, fontStyle: UInt8, color: UInt32? = nil, fontFamily: String? = nil) {
+    public init(start: UInt32, end: UInt32, fontSize: Double, fontWeight: UInt16, fontStyle: UInt8, color: UInt32? = nil, fontFamily: String? = nil, colorValue: NativelyColor? = nil) {
         self.start = start
         self.end = end
         self.fontSize = fontSize
         self.fontWeight = fontWeight
         self.fontStyle = fontStyle
         self.color = color
+        self.colorValue = colorValue
         self.fontFamily = fontFamily
     }
 }
@@ -80,6 +82,7 @@ public enum NativelyValue: Equatable {
     case rectValue(Double, Double, Double, Double)
     case sizeValue(Double, Double)
     case colorValue(UInt32)
+    case extendedColorValue(NativelyColor)
     case attributedText(NativelyAttributedText)
 }
 
@@ -843,7 +846,11 @@ public final class NativelyWireDecoder {
             let argb = try readUInt32LE(b, at: &o)
             return .colorValue(argb)
 
-        case 0x08: // ATTRIBUTED_TEXT
+        case 0x09: // COLOR_VALUE
+            return .extendedColorValue(try readColor(b, at: &o))
+
+        case 0x08, 0x0A: // ATTRIBUTED_TEXT / ATTRIBUTED_TEXT_VALUE
+
             let text = try readString(b, at: &o)
             let runCount = Int(try readUInt16LE(b, at: &o))
             // Guard: each run has at least 22 bytes
@@ -872,8 +879,15 @@ public final class NativelyWireDecoder {
                 guard o < b.count else { throw NativelyWireError.truncatedBuffer }
                 let hasColor = b[o]; o += 1
                 var color: UInt32? = nil
+                var colorValue: NativelyColor? = nil
                 if hasColor == 1 {
-                    color = try readUInt32LE(b, at: &o)
+                    if tag == 0x0A {
+                        let value = try readColor(b, at: &o)
+                        colorValue = value
+                    } else {
+                        color = try readUInt32LE(b, at: &o)
+                    }
+
                 } else if hasColor != 0 {
                     throw NativelyWireError.invalidPropertyType
                 }
@@ -899,7 +913,8 @@ public final class NativelyWireDecoder {
                     fontWeight: fontWeight,
                     fontStyle: fontStyle,
                     color: color,
-                    fontFamily: fontFamily
+                    fontFamily: fontFamily,
+                    colorValue: colorValue
                 ))
             }
             return .attributedText(NativelyAttributedText(text: text, runs: runs))
@@ -908,6 +923,15 @@ public final class NativelyWireDecoder {
             throw NativelyWireError.invalidPropertyType
         }
     }
+    private func readColor(_ bytes: UnsafeRawBufferPointer, at offset: inout Int) throws -> NativelyColor {
+        let length = Int(try readUInt32LE(bytes, at: &offset))
+        guard length <= bytes.count - offset else { throw NativelyWireError.truncatedBuffer }
+        let data = Data(bytes[offset..<(offset + length)])
+        offset += length
+        do { return try NativelyColor.decode(data) }
+        catch { throw NativelyWireError.invalidPropertyType }
+    }
+
 }
 
 /// Payloads for the existing native event dispatcher. Interactive progress stays native.

@@ -2,7 +2,7 @@
   "sourceRevision": "006b0eb094311985a4c5aa4fdc9d1b8aef1575d8",
   "kind": "local-source-snapshot",
   "note": "Includes the local working tree; not a published release.",
-  "snapshotSha256": "3318237943f9d547f43b4e28d2b4950e85f327f78d286f2ed298b6da51d46917",
+  "snapshotSha256": "1bad112d5d1e8af95971a0af4c6fb3fd14e023eeed7fbfbcc97b47d2d758035e",
   "overlays": [
     {
       "name": "guarded detached ordinary removal",
@@ -372,25 +372,645 @@
           "note": "An existing annotation-only iosPreferred documentation edit was present before this overlay."
         }
       }
+    },
+    {
+      "name": "complete floating Color, Material swatches and native iOS system colors",
+      "sourceRevision": "006b0eb094311985a4c5aa4fdc9d1b8aef1575d8",
+      "parentSnapshotSha256": "3318237943f9d547f43b4e28d2b4950e85f327f78d286f2ed298b6da51d46917",
+      "files": {
+        "packages/natively_foundation/lib/natively_foundation.dart": {
+          "beforeSha256": "eb9feb705fc0d8c242d121cebea2ed6c97b6f655d555c08e05a58f10310df69b",
+          "sourceSha256": "8091bfb5cd8a7f42683dbbcc6a7ab89e7479a4eb30f16f0beed3130478c63e7f",
+          "vendorSha256": "8091bfb5cd8a7f42683dbbcc6a7ab89e7479a4eb30f16f0beed3130478c63e7f"
+        },
+        "packages/natively_foundation/lib/src/color.dart": {
+          "beforeSha256": "5b8434754be31300fe8663c31aaec392e47f7dcbd0742c4544cee5313cc46c46",
+          "sourceSha256": "71e0b58920cb79bc871f6fb1fde7d4e74698ba87151d0fd725aaf9a32f7bcee0",
+          "vendorSha256": "71e0b58920cb79bc871f6fb1fde7d4e74698ba87151d0fd725aaf9a32f7bcee0"
+        },
+        "packages/natively_foundation/lib/src/color_palette.dart": {
+          "beforeSha256": null,
+          "sourceSha256": "ff4ac3b4818a7d96fcec9b0f8c6500d319799481d9a54ca4870e57244977fc22",
+          "vendorSha256": "ff4ac3b4818a7d96fcec9b0f8c6500d319799481d9a54ca4870e57244977fc22"
+        },
+        "packages/natively_foundation/lib/src/color_description.dart": {
+          "beforeSha256": null,
+          "sourceSha256": "800be493b408bd9c466699f0c977b0cf305b278cae4436d66088a6b677e35774",
+          "vendorSha256": "800be493b408bd9c466699f0c977b0cf305b278cae4436d66088a6b677e35774"
+        },
+        "packages/natively_foundation/lib/src/color_resolution.dart": {
+          "beforeSha256": null,
+          "sourceSha256": "531a221e568ce7173f928289bc3124efb23f903ce88d52f06917c0ce5f6977a8",
+          "vendorSha256": "531a221e568ce7173f928289bc3124efb23f903ce88d52f06917c0ce5f6977a8"
+        },
+        "packages/natively_foundation/THIRD_PARTY_COLOR_LICENSE": {
+          "beforeSha256": null,
+          "sourceSha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20",
+          "vendorSha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20"
+        },
+        "packages/natively_native_model/lib/natively_native_model.dart": {
+          "beforeSha256": "ac39f2b1ade4f445906258a4cac77750e688b456620ac92806d9596b3347bc1d",
+          "sourceSha256": "f5a823d1cdd77901226c5173b67f70fb8729ca46c4faa4d6d8ef5b0bb7745110",
+          "vendorSha256": "f5a823d1cdd77901226c5173b67f70fb8729ca46c4faa4d6d8ef5b0bb7745110"
+        },
+        "packages/natively_native_model/lib/src/property.dart": {
+          "beforeSha256": "3abee4a858364143668c91d142dbe03d21addeeedf3fa67384e33204354e7ad4",
+          "sourceSha256": "cf0f6fd2e2969ef5dbb2e938e87ef9cd84113b45d536cea768ac365679e61491",
+          "vendorSha256": "cf0f6fd2e2969ef5dbb2e938e87ef9cd84113b45d536cea768ac365679e61491"
+        },
+        "packages/natively_ffi/lib/natively_ffi.dart": {
+          "beforeSha256": "5e2ba402994b1d8aad8f20bc512c63f08de072e8918be38cccf74dd1a4b96a37",
+          "sourceSha256": "df05012dccd3459e944dcf87d6c9b667271293ecf9ddba1366806dd901ff866d",
+          "vendorSha256": "df05012dccd3459e944dcf87d6c9b667271293ecf9ddba1366806dd901ff866d"
+        },
+        "packages/natively_ffi/lib/src/wire/protocol.dart": {
+          "beforeSha256": "44f864a8136fbd47d970c589d933e1acdfa05699c11fb320c7a20eb9fd5ea392",
+          "sourceSha256": "6e4162bc68a15251e7d9712926bb80fa5408005d46047bf3921f7c321a97e536",
+          "vendorSha256": "6e4162bc68a15251e7d9712926bb80fa5408005d46047bf3921f7c321a97e536"
+        },
+        "packages/natively_ffi/lib/src/wire/encoder.dart": {
+          "beforeSha256": "a4c90eb753b33c7c33d1c7b12d8a60aaffdb61e8c9c873ae6c95ccb5cb1cc368",
+          "sourceSha256": "e8802bbac498ee0f566b43a927aba35b176243759b5b7d70020fe69f72457761",
+          "vendorSha256": "e8802bbac498ee0f566b43a927aba35b176243759b5b7d70020fe69f72457761"
+        },
+        "packages/natively_ffi/lib/src/wire/decoder.dart": {
+          "beforeSha256": "2df5857b44afeec5230a47ae09779272536a7f299e52eba67883b8ad2ece8b57",
+          "sourceSha256": "8c79bb3fb1703b8449df063453b457a2d4332506d9aee9edc0e47bfb932dce35",
+          "vendorSha256": "8c79bb3fb1703b8449df063453b457a2d4332506d9aee9edc0e47bfb932dce35"
+        },
+        "packages/natively_ffi/lib/src/transport/bindings.dart": {
+          "beforeSha256": "8adbd7d62d1238c73161f5ef3f9a69af5f58691a0a6548bdf20b85e4a5f7578a",
+          "sourceSha256": "f958017014ab010123e08537651322b383c2e9bd2e1cef2eea7e7a256431d4da",
+          "vendorSha256": "f958017014ab010123e08537651322b383c2e9bd2e1cef2eea7e7a256431d4da"
+        },
+        "packages/natively_ffi/lib/src/transport/ffi_color_service.dart": {
+          "beforeSha256": null,
+          "sourceSha256": "b65b378d9971d69f2c75894a3e5d47594605724fd702524fc014fb64d8873c19",
+          "vendorSha256": "b65b378d9971d69f2c75894a3e5d47594605724fd702524fc014fb64d8873c19"
+        },
+        "packages/natively/lib/natively.dart": {
+          "beforeSha256": "09c0d5f07ac24abf7c5bebb70e34000e665f36bef4538644ef6fde4bcf337e66",
+          "sourceSha256": "b0407b04ee0220552826d9dcc96a29db068a5be7b1702db743b83eaeb383f22f",
+          "vendorSha256": "b0407b04ee0220552826d9dcc96a29db068a5be7b1702db743b83eaeb383f22f"
+        },
+        "packages/natively/lib/src/bootstrap.dart": {
+          "beforeSha256": "8e6006c895c113de6f65cd0defd5af2a71eb6d39c167ba592a6471dde6098720",
+          "sourceSha256": "98c494bcafc22658f66994eba2e00f896e977c73485374c4164979c2ce30993c",
+          "vendorSha256": "98c494bcafc22658f66994eba2e00f896e977c73485374c4164979c2ce30993c"
+        },
+        "packages/natively_widgets/lib/natively_widgets.dart": {
+          "beforeSha256": "c42a18ad805d7ffd39f93d9cd91bf4d05703913f29bfb142ba9040bb986dc4de",
+          "sourceSha256": "34f1d35dc8e08c6a1a923a72bf07a7bd591396473288817df8d17ae50f721416",
+          "vendorSha256": "34f1d35dc8e08c6a1a923a72bf07a7bd591396473288817df8d17ae50f721416"
+        },
+        "packages/natively_widgets/lib/src/color_resolution.dart": {
+          "beforeSha256": null,
+          "sourceSha256": "28081becdbe54e7175e57e87658d90bcb22ab2bd4da1f7b8f3b172d28c3e2dda",
+          "vendorSha256": "28081becdbe54e7175e57e87658d90bcb22ab2bd4da1f7b8f3b172d28c3e2dda"
+        },
+        "packages/natively_widgets/lib/src/color_interpolation.dart": {
+          "beforeSha256": "261c779e2ceca5637baf04c7565664159d07fd3af68bd593fa556e46763a94f3",
+          "sourceSha256": "6b35ca21ba2c105979c2aa3f5af54336bed7d583adb0521f2eb9b48ae59f3643",
+          "vendorSha256": "6b35ca21ba2c105979c2aa3f5af54336bed7d583adb0521f2eb9b48ae59f3643"
+        },
+        "packages/natively_widgets/lib/src/native_control.dart": {
+          "beforeSha256": "d0c22a5ffe5312e6adcddf2bc60eabf1c4bf84134ce5025fe83434155b8961a3",
+          "sourceSha256": "e3093979c4aa276a523d655764425723650838ca28bb5545241d289db839f8f9",
+          "vendorSha256": "e3093979c4aa276a523d655764425723650838ca28bb5545241d289db839f8f9"
+        },
+        "packages/natively_widgets/lib/src/native_theme.dart": {
+          "beforeSha256": "2ad629af993d42596fa491ed73641468541802c6b35dfc1f7e01afbf831f3bed",
+          "sourceSha256": "9c11c46ce3478a4ea3f5096eff8a0e0a0771c162bfff189115bef5342a423732",
+          "vendorSha256": "9c11c46ce3478a4ea3f5096eff8a0e0a0771c162bfff189115bef5342a423732"
+        },
+        "packages/natively_widgets/lib/src/text.dart": {
+          "beforeSha256": "84251a5074ebf6a65d279ae46d49f1da610afad971828840f137fb17bd86165c",
+          "sourceSha256": "57aa355cbaea211c79aafb89c458b9cdc0e7960b44fefd9cabc7cb8d71e60004",
+          "vendorSha256": "57aa355cbaea211c79aafb89c458b9cdc0e7960b44fefd9cabc7cb8d71e60004"
+        },
+        "packages/natively_widgets/lib/src/selectable_text.dart": {
+          "beforeSha256": "80f439d2cc398d90f308bbe83044c0d32f74140248a32c1f0fbf8ef7a4d197dc",
+          "sourceSha256": "7661bb610b0b96178f6db87a31527ea3f5226d01697014542dcae4ddad0a6a3a",
+          "vendorSha256": "7661bb610b0b96178f6db87a31527ea3f5226d01697014542dcae4ddad0a6a3a"
+        },
+        "packages/natively_widgets/lib/src/text_field.dart": {
+          "beforeSha256": "6bfd73de70c2d509cba33fed75b3818a3defd884b810eb2bac268956143576bb",
+          "sourceSha256": "c39738768449eac3c21f3df4808c1fda94279593ea8dd83e084c6113f4e2be64",
+          "vendorSha256": "c39738768449eac3c21f3df4808c1fda94279593ea8dd83e084c6113f4e2be64"
+        },
+        "packages/natively_widgets/lib/src/decorated_box.dart": {
+          "beforeSha256": "706ce0d6cb35fc593142333f473c4a9bf38a1ffa9257c07e82a023b663f40fba",
+          "sourceSha256": "396b7c3bff894da9cb0ad1bae5d71b036f02e22aca0a5253ec7a350c31dc5a0a",
+          "vendorSha256": "396b7c3bff894da9cb0ad1bae5d71b036f02e22aca0a5253ec7a350c31dc5a0a"
+        },
+        "packages/natively_widgets/lib/src/presentation_root.dart": {
+          "beforeSha256": "09b38df9ded80025a5ed327fa4503768d63549a2106002b8e0276ba715302559",
+          "sourceSha256": "0cd212baf365ce4a1157e2d83c45c1f526fc6a1262455da249b284b0b44dddb1",
+          "vendorSha256": "0cd212baf365ce4a1157e2d83c45c1f526fc6a1262455da249b284b0b44dddb1"
+        },
+        "packages/natively_widgets/lib/src/grouped_section_list.dart": {
+          "beforeSha256": "39d5fb70a32e1d6f5ec3d702c39ff6198dd1ccb11761bcf7129020716618ff34",
+          "sourceSha256": "ddfc293f936b1c57a9e805186fa934ebd00912c15dac8bdcb1ba58859ff9a140",
+          "vendorSha256": "ddfc293f936b1c57a9e805186fa934ebd00912c15dac8bdcb1ba58859ff9a140"
+        },
+        "packages/natively_widgets/lib/src/app_bar.dart": {
+          "beforeSha256": "2c6c11336f1f809d1cf06a56c07b1d1c7ebcca63c6dbecac817e2eba7c814fc0",
+          "sourceSha256": "90cddab73817017658a5db5e48ffb1c234b8d8c8428173e31096b6b2222cae50",
+          "vendorSha256": "90cddab73817017658a5db5e48ffb1c234b8d8c8428173e31096b6b2222cae50"
+        },
+        "packages/natively_widgets/lib/src/app_bar_search.dart": {
+          "beforeSha256": "00b50fa80f7f4682bb943591beb6fcd414774d255d99a639209afef0bdb6bd13",
+          "sourceSha256": "3ab444f7d1156e471ba4a3c601b2246ac99c80c63b3afa43be854fd46c28245c",
+          "vendorSha256": "3ab444f7d1156e471ba4a3c601b2246ac99c80c63b3afa43be854fd46c28245c"
+        },
+        "packages/natively_widgets/lib/src/circular_progress_indicator.dart": {
+          "beforeSha256": "ed681232fdb50841c59825f89771b5f2d65598f4b5aaadaee0d9a56b73fe472c",
+          "sourceSha256": "73e87a01a1eb6bf0df1742a243d7231d18ae85f9cdf2b940e97f510e9035c200",
+          "vendorSha256": "73e87a01a1eb6bf0df1742a243d7231d18ae85f9cdf2b940e97f510e9035c200"
+        },
+        "packages/natively_widgets/lib/src/icon.dart": {
+          "beforeSha256": "a2ea46dafa556c1ba979fd58f518fd64ceaa7e01bf8d13661b532062eadb6fcf",
+          "sourceSha256": "71cf08b7ed9df2014b93375e19dff820ecf54926b73234e4350f7197e968863c",
+          "vendorSha256": "71cf08b7ed9df2014b93375e19dff820ecf54926b73234e4350f7197e968863c"
+        },
+        "packages/natively_widgets/lib/src/lazy_viewport.dart": {
+          "beforeSha256": "a40069507e8f3c03812a36ad5600e91f8f79c8901fa6403899ad6b357e4174ad",
+          "sourceSha256": "aaf3984587380ec8d7362561f8976c49782d5fb9abcf29f85513f4e29265bc3d",
+          "vendorSha256": "aaf3984587380ec8d7362561f8976c49782d5fb9abcf29f85513f4e29265bc3d"
+        },
+        "packages/natively_widgets/lib/src/text_button.dart": {
+          "beforeSha256": "4d8951b27bee493a8e58b35362e9d9437d5222875edb9537c48784ae0b664062",
+          "sourceSha256": "d03b14ac66904fc056c1283bde1e7fcf2a945022093af72a4b1574c04bc1d6e2",
+          "vendorSha256": "d03b14ac66904fc056c1283bde1e7fcf2a945022093af72a4b1574c04bc1d6e2"
+        },
+        "packages/natively_widgets/lib/src/attributed_text.dart": {
+          "beforeSha256": "d729c971bc71ee1ab2e09b050d2cd5cdab09e3335f4f1472597c70d52ee67884",
+          "sourceSha256": "0f1a0cf19f8f0ea5473e2526e5e81cf4bed050d6a562e463e3b8f6dbe1ef6cf1",
+          "vendorSha256": "0f1a0cf19f8f0ea5473e2526e5e81cf4bed050d6a562e463e3b8f6dbe1ef6cf1"
+        },
+        "packages/natively_widgets/lib/src/gradients.dart": {
+          "beforeSha256": "7e4786281f88997ee4ae84c622fc30b2415075c4a27e5cd096e9c183ca2fa059",
+          "sourceSha256": "a098122aad5a6e70dda813f50ed9207b4da49fa56b0aa2cb417ef11f77f18b8b",
+          "vendorSha256": "a098122aad5a6e70dda813f50ed9207b4da49fa56b0aa2cb417ef11f77f18b8b"
+        },
+        "packages/natively_widgets/lib/src/box_shadow.dart": {
+          "beforeSha256": "f334452ba72b9fd0591454edf6b6860281ef3bc2a40ad58a5b5e89763b458d44",
+          "sourceSha256": "1b2c69ef7b1ff345d9d3a24366b5a76ede10b169876ca5e501c5f81a2692aa84",
+          "vendorSha256": "1b2c69ef7b1ff345d9d3a24366b5a76ede10b169876ca5e501c5f81a2692aa84"
+        },
+        "packages/natively_widgets/lib/src/list_tile.dart": {
+          "beforeSha256": "d4144dda01d9382bdd695f87e9b59566f39f85bf8b3fd77824b903d00f1df01b",
+          "sourceSha256": "411b35e1dc317d1b6fdf62775460a1d5c870e39ed99769042fc2cbe12e027439",
+          "vendorSha256": "411b35e1dc317d1b6fdf62775460a1d5c870e39ed99769042fc2cbe12e027439"
+        },
+        "packages/natively_widgets/lib/src/native_menu.dart": {
+          "beforeSha256": "d79df1aca49faab6703f0912d3fd3abe5f8318b3a509553cd70a9faa4da69d68",
+          "sourceSha256": "6560a8d1896ade0fc23ffc5d3072d8430c6eb95e921f053441fe3fe4b1d9266c",
+          "vendorSha256": "6560a8d1896ade0fc23ffc5d3072d8430c6eb95e921f053441fe3fe4b1d9266c"
+        },
+        "packages/natively_widgets/lib/src/navigation/navigation_shell.dart": {
+          "beforeSha256": "d696b2e5d395d2b2ee5cbf2137e667c13acb1722864169df15693665fa88cc01",
+          "sourceSha256": "bf4707bfed0c7065c1dfbe189b1182544d416ccb0f18b52584d6edc1fc69ce4e",
+          "vendorSha256": "bf4707bfed0c7065c1dfbe189b1182544d416ccb0f18b52584d6edc1fc69ce4e"
+        },
+        "packages/natively_widgets/lib/src/glass.dart": {
+          "beforeSha256": "1da8a719bcd2901adb573acb1dc750b93f0cff72b8efe3bdd0f475f2dc04b3d8",
+          "sourceSha256": "8074785a3038318b8da324c00323a5e8e3e8b30f7fa424273f8bf2ac70ce6c24",
+          "vendorSha256": "8074785a3038318b8da324c00323a5e8e3e8b30f7fa424273f8bf2ac70ce6c24"
+        },
+        "packages/natively_widgets/lib/src/color_scheme.dart": {
+          "beforeSha256": "a50ba6a4541e8960fc72f770f01f170b331a8e0d9009f5675112981fdbc7613e",
+          "sourceSha256": "d229386c9a04ad1811e37db3ef72d9b67dce22074bfcfacd77027e083dd17405",
+          "vendorSha256": "d229386c9a04ad1811e37db3ef72d9b67dce22074bfcfacd77027e083dd17405"
+        },
+        "native/ios/Sources/NativelyIos/NativelyColor.swift": {
+          "beforeSha256": null,
+          "sourceSha256": "2391848aa306bf29aecaca061310f051037188185bb0b25d8d3ee1e8994483f2",
+          "vendorSha256": "2391848aa306bf29aecaca061310f051037188185bb0b25d8d3ee1e8994483f2"
+        },
+        "native/ios/Sources/NativelyIos/NativelyWire.swift": {
+          "beforeSha256": "5acee69b1d457177802639791ba5893d3298ed3fa8a471ed8360be64468ca063",
+          "sourceSha256": "b9baaba4894c5f16aecf15df1020ec045dfe84c3646e69c55a972cd8157c07f8",
+          "vendorSha256": "b9baaba4894c5f16aecf15df1020ec045dfe84c3646e69c55a972cd8157c07f8"
+        },
+        "native/ios/Sources/NativelyIos/NativelyTextStyleResolver.swift": {
+          "beforeSha256": "471290cc43d72f64e521023e728858a47a76e25701284e867c5749787cf0da4f",
+          "sourceSha256": "359fb07d6da77c4d1010f4e3f2a73933c9235ed77e64d1695cca627f353adba9",
+          "vendorSha256": "359fb07d6da77c4d1010f4e3f2a73933c9235ed77e64d1695cca627f353adba9"
+        },
+        "native/ios/Sources/NativelyIos/NativelyThemePalette.swift": {
+          "beforeSha256": "0f508a7350e019a65a644d1d7aaa7b638ba22128030a69246341e6ddc0dac00f",
+          "sourceSha256": "55828b4d640daa0f07fdc991194942ee03a8bea7b80d274041d2aaab48132e4c",
+          "vendorSha256": "55828b4d640daa0f07fdc991194942ee03a8bea7b80d274041d2aaab48132e4c"
+        },
+        "native/ios/Sources/NativelyIos/NativelyIosHost.swift": {
+          "beforeSha256": "f4b834a87acaef6fb60ec68b57598d6e72e0771a6a2de796ed31c19b5671fea1",
+          "sourceSha256": "fa3ac4a811ac0a103a4823ce033f87539c1efd06908b12d17cdee951a66530bb",
+          "vendorSha256": "fa3ac4a811ac0a103a4823ce033f87539c1efd06908b12d17cdee951a66530bb"
+        },
+        "native/ios/Sources/NativelyIos/NativelyTextControls.swift": {
+          "beforeSha256": "bcbc199f219fefb228725cd0e93616f5c5c26e2cedfe639cd3b449c4947388b8",
+          "sourceSha256": "3d55084c51a7882537871f6af59b625162a39fc5f26237a6889b21c332790c39",
+          "vendorSha256": "3d55084c51a7882537871f6af59b625162a39fc5f26237a6889b21c332790c39"
+        },
+        "native/ios/Sources/NativelyIos/NativelyMeasurementHost.swift": {
+          "beforeSha256": "2607b7a317b84100bba6c06b1ffb2d0d10de8f849caba594c740ddf08c75243e",
+          "sourceSha256": "de15bdeecf48aad1cbafc69f7c6f5623ebecc8ac817c731e48bc7a5634e5bb85",
+          "vendorSha256": "de15bdeecf48aad1cbafc69f7c6f5623ebecc8ac817c731e48bc7a5634e5bb85"
+        },
+        "native/ios/Sources/NativelyIos/NativelyAppBarSearch.swift": {
+          "beforeSha256": "4a4e2d955045db57d0eefb412e6e40979750d9b32b20ed7dba683f15f84f2695",
+          "sourceSha256": "57cd7c1343ec9c9afd0524a089d2e6512631781bade1b92c5b629a1071fe80db",
+          "vendorSha256": "57cd7c1343ec9c9afd0524a089d2e6512631781bade1b92c5b629a1071fe80db"
+        },
+        "native/ios/Sources/NativelyIos/NativelyIosHost+AppBarContent.swift": {
+          "beforeSha256": "1dc4641f42701f02e73b2ca7a03c3de30ae923e63a7ef76fc23dcf7c829d3a12",
+          "sourceSha256": "c5527d1399c49a763e81645261b708663065b560c5962ab9509a9f9b10a39067",
+          "vendorSha256": "c5527d1399c49a763e81645261b708663065b560c5962ab9509a9f9b10a39067"
+        },
+        "native/ios/Sources/NativelyIos/NativelyGroupedList.swift": {
+          "beforeSha256": "3a5d4a816d1be6e970ab239d1fe242f09126c0e1b5089bfc73a71a281631531f",
+          "sourceSha256": "dffe4f6985d3386ec079b259089f14cb56a230237a58265e273766eae9d9e147",
+          "vendorSha256": "dffe4f6985d3386ec079b259089f14cb56a230237a58265e273766eae9d9e147"
+        },
+        "native/ios/Sources/NativelyIos/NativelyTabShellView.swift": {
+          "beforeSha256": "6b9e78504e63e81a716a3787f1c1b7e27e7a2d9a0527e30f1fbff3283c0c9ee4",
+          "sourceSha256": "c17ec23f4fd94874e5ed9f521294c7e07ddb29b99af5a7ca61f6b521e404bc9f",
+          "vendorSha256": "c17ec23f4fd94874e5ed9f521294c7e07ddb29b99af5a7ca61f6b521e404bc9f"
+        },
+        "native/ios/Sources/NativelyIos/NativelyIosHost+Validation.swift": {
+          "beforeSha256": "242f305f4b09746bc294e8b8084fb77aebbf8f64fa0730e7e19f2981334c0918",
+          "sourceSha256": "5ae23ccdecda0cf66e114c348bd8ba88867b96f7c4ee7af25abaed562a589297",
+          "vendorSha256": "5ae23ccdecda0cf66e114c348bd8ba88867b96f7c4ee7af25abaed562a589297"
+        },
+        "native/ios/Sources/NativelyIos/NativelyScrolling.swift": {
+          "beforeSha256": "57cf1ae635c4e5e843dbbdafe02565c8ed5e7a538780b65e55ec581534b31b1d",
+          "sourceSha256": "91a6ad31cca5a215767c7999028834c646c9e21242b50b41bbb1399b1498c48c",
+          "vendorSha256": "91a6ad31cca5a215767c7999028834c646c9e21242b50b41bbb1399b1498c48c"
+        },
+        "native/ios/include/natively_ios.h": {
+          "beforeSha256": "3b7f72b00f586c311e4fe9e17b36b8a625a5add1b8a5e64d0f31b83e8e0cbff5",
+          "sourceSha256": "028b764c93f4af16788b1dd7ef20d8fd165ba8732c7a66d9119701a1522911f8",
+          "vendorSha256": "028b764c93f4af16788b1dd7ef20d8fd165ba8732c7a66d9119701a1522911f8"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyColor.kt": {
+          "beforeSha256": null,
+          "sourceSha256": "4ed431ea1db3dcbf55687aab41e7950f1122afac7641df47d8c77152a9fbaaac",
+          "vendorSha256": "4ed431ea1db3dcbf55687aab41e7950f1122afac7641df47d8c77152a9fbaaac"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyWireDecoder.kt": {
+          "beforeSha256": "7680a62851cf4293ca8527eb1a282002e1ca7e69d263ce6a393ff6d4dcd8652a",
+          "sourceSha256": "14bf6a65c018d395df93522fe5557b50e36faf7abde228cb85bc8431434b0a3a",
+          "vendorSha256": "14bf6a65c018d395df93522fe5557b50e36faf7abde228cb85bc8431434b0a3a"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyAndroidHost.kt": {
+          "beforeSha256": "ebcd838ded253f40596caff48df510d7fa4ef28cc021a77f38ffe9e2e6cb88ce",
+          "sourceSha256": "b7a09d561c693e63ceca53f990ce1d33a2c500dc34dd9fc1c5766865e6fc3e1d",
+          "vendorSha256": "b7a09d561c693e63ceca53f990ce1d33a2c500dc34dd9fc1c5766865e6fc3e1d"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyBoxDecorationDrawable.kt": {
+          "beforeSha256": "512331efa55e545549d7039634f74a4b67170793f057cb9e188f933288281ee0",
+          "sourceSha256": "dc20778eb1f5ef5e571330c5d6a3ed76909925ea9a4736e6ff63d0090d2cb495",
+          "vendorSha256": "dc20778eb1f5ef5e571330c5d6a3ed76909925ea9a4736e6ff63d0090d2cb495"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyTextStyleResolver.kt": {
+          "beforeSha256": "0d6767f7e70cc0dc1ad703f8cae5da8e66d305c8a35add9ecd77db18a4aea462",
+          "sourceSha256": "b23d5b2713b7a5a0b7cc07af335991b432eff82aae24d24e1eb311f2c103c82e",
+          "vendorSha256": "b23d5b2713b7a5a0b7cc07af335991b432eff82aae24d24e1eb311f2c103c82e"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyMeasurementHost.kt": {
+          "beforeSha256": "b19b6769a67f608b25e9309b3168089597a2d4e652165001ac66d0323f75a5d7",
+          "sourceSha256": "7112fa209914aff1ad56e9285ed2c1db50de6b62b7daa9abf8947aa36e192e5f",
+          "vendorSha256": "7112fa209914aff1ad56e9285ed2c1db50de6b62b7daa9abf8947aa36e192e5f"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyCircularProgress.kt": {
+          "beforeSha256": "852f7e4b16a3587979915c99f44325624c4f953e62384a41e4efae1a1daff3f4",
+          "sourceSha256": "cdd935d4a462e0d37758bd1fd082e9b178fc18000f7c9ff7acab88169cf10a28",
+          "vendorSha256": "cdd935d4a462e0d37758bd1fd082e9b178fc18000f7c9ff7acab88169cf10a28"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyAppBarSearch.kt": {
+          "beforeSha256": "da606fceb34348f9d1870a216b440f6b04b1c18cb6c5f955e6445210235fed02",
+          "sourceSha256": "adaa157006476dc1963851155756ff0c63078cb80df4f222a55013191290fc89",
+          "vendorSha256": "adaa157006476dc1963851155756ff0c63078cb80df4f222a55013191290fc89"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyThemePalette.kt": {
+          "beforeSha256": "642c31925faee6a04840b7f7f5fa270297bb5bfd687fd4d7798098f64a49f7f8",
+          "sourceSha256": "4d59db69833d78bdc8aacefda5fd2ead89a2e678596fb3fe6d1dd4ff50c0c097",
+          "vendorSha256": "4d59db69833d78bdc8aacefda5fd2ead89a2e678596fb3fe6d1dd4ff50c0c097"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyListTile.kt": {
+          "beforeSha256": "6cedcf0fda533ffe4399d604d25164cdeccb70cdba1546750939d223310c3027",
+          "sourceSha256": "bb445634dffaff86ce82158ff0f37e98a40578264269630d0968bbdf8a745985",
+          "vendorSha256": "bb445634dffaff86ce82158ff0f37e98a40578264269630d0968bbdf8a745985"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyNativeMenu.kt": {
+          "beforeSha256": "7ea54632c950268e2f8fabc2fe9f1eea8f98fc6da3e7a7eebf27cca6f9138aa0",
+          "sourceSha256": "37dbe5b543e6c4a8e1fd84c43d542800c732ff20eb21951555b12c67bf538111",
+          "vendorSha256": "37dbe5b543e6c4a8e1fd84c43d542800c732ff20eb21951555b12c67bf538111"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyTabShell.kt": {
+          "beforeSha256": "b0b622c6b1d63eb000d5c31948bc8827a4e2810372c3bdcb458673aaa809ac45",
+          "sourceSha256": "f31f25f3f05355090983204e27debf77d9e8bd446a7ddd04a3520a85d5bfef78",
+          "vendorSha256": "f31f25f3f05355090983204e27debf77d9e8bd446a7ddd04a3520a85d5bfef78"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyAppBar.kt": {
+          "beforeSha256": "e88a287429ce65d8268f586f9712724da7b3a9660b891b47daf212823d42473a",
+          "sourceSha256": "3f98374d4c1c017639fa46e106ba50c31985c0a161d82e95a164cfd843ac8b73",
+          "vendorSha256": "3f98374d4c1c017639fa46e106ba50c31985c0a161d82e95a164cfd843ac8b73"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyGlassSurface.kt": {
+          "beforeSha256": "d765723f582b222c8187a612b879ad28110fb8aebcc921382aa1805a20d57990",
+          "sourceSha256": "a2126debbac7e4b8205cf9b0053c0ead78a29a61eba2abd264b926ba2b88aaa7",
+          "vendorSha256": "a2126debbac7e4b8205cf9b0053c0ead78a29a61eba2abd264b926ba2b88aaa7"
+        },
+        "native/android/src/main/cpp/natively_android_jni.cpp": {
+          "beforeSha256": "3fcd1a5c862d21d1aebcd6231876247a0d7c49f0a05c62a75b32d21d99932bc7",
+          "sourceSha256": "2a515c755b60002a2064a2ac4ea3cb4cbf881b5c26c5440178ce2f7abaef435d",
+          "vendorSha256": "77094e8819da1315bd20f65b839c00c8cb5ee5f88f56a41c9e1edf10e64fcddd"
+        },
+        "native/android/include/natively_android.h": {
+          "beforeSha256": "ba5b0409493ad545ab7330594169760cf84499c20668316a6bab53c7a4bd5b52",
+          "sourceSha256": "6e954116b2c6116f158f901fa12cc3c3119dd2529f147494189e02ee89b5f60c",
+          "vendorSha256": "6e954116b2c6116f158f901fa12cc3c3119dd2529f147494189e02ee89b5f60c"
+        },
+        "packages/natively/doc/colors.md": {
+          "beforeSha256": null,
+          "sourceSha256": "9896c9635bb3d6d38e974f340d7c3a042ff12d4d6acd02e6133b04ae7a766e13",
+          "vendorSha256": "9896c9635bb3d6d38e974f340d7c3a042ff12d4d6acd02e6133b04ae7a766e13"
+        }
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "dart": "3.13.2",
+        "command": "dart test packages -r expanded",
+        "passed": 3058,
+        "failed": 0,
+        "ios": "57 selected native tests, one foreground-scene skip; final color suite 13 passes; public light-dark-light UI sequence passed",
+        "android": "16 Robolectric checks on API24/34; public Pixel9Pro API36 host-GPU light-dark-light editor/palette/actions/snapshots passed",
+        "limitations": "API37 visible emulator QEMU CPU-thread hang excluded; no physical wide-gamut device, spoken screen-reader, HDR, or older actual iOS hardware evidence",
+        "freshlineBuilds": "iOS simulator debug app and Android debug APK from the identical SDK manifest and identical authored snapshot; com.example.freshline preserved",
+        "authoredSha256": "a09e6ecb85daacce1d8d3c920fb1dbfc5cccb31b142b8543b33239c790274bbf",
+        "sdkManifestSha256": "f3a46367accf9dff8cb95237153eb4f37c8864ebe2546694c81e499d929346f2",
+        "binarySha256": {
+          "ios/Runner": "c42df424ccbb03dc9ff8140dfe6c46bf0868e9ef60db1a329c96199170e6c1d8",
+          "ios/Runner.debug.dylib": "e40193c71cfa0997fb46dd6280aab795a8dc0e7db8f7791feed5aaf60c642d7d",
+          "ios/Frameworks/App.framework/flutter_assets/kernel_blob.bin": "34d45bbe08df399f7d4afd25d21620fbc23f141e2b59c45f844051bed9614eff",
+          "android/apk": "12a9c77cbbfe6a7746504ea5239f2ff1623855f20238a7291513c83109701ed7"
+        },
+        "iosSourceRegistration": "Only the NativelyColor.swift SDK source registration was added to the existing Xcode project"
+      }
+    },
+    {
+      "name": "Native glass morph and passive foreground refocus",
+      "sourceRevision": "006b0eb094311985a4c5aa4fdc9d1b8aef1575d8",
+      "parentSnapshotSha256": "f3a46367accf9dff8cb95237153eb4f37c8864ebe2546694c81e499d929346f2",
+      "files": {
+        "native/ios/Sources/NativelyIos/NativelyIosHost.swift": {
+          "beforeSha256": "fa3ac4a811ac0a103a4823ce033f87539c1efd06908b12d17cdee951a66530bb",
+          "sourceSha256": "a70d5b07dd27d015abeda9d77972824e4351f4d73fcfb12492a189f6b7fd5fd7"
+        },
+        "native/ios/Sources/NativelyIos/NativelyIosHost+Validation.swift": {
+          "beforeSha256": "5ae23ccdecda0cf66e114c348bd8ba88867b96f7c4ee7af25abaed562a589297",
+          "sourceSha256": "dabd812dd1a46422f37c66a5f03a9e98690d1e26ecf7592df99d68a865748110"
+        },
+        "native/ios/Sources/NativelyIos/NativelyMeasurementHost.swift": {
+          "beforeSha256": "de15bdeecf48aad1cbafc69f7c6f5623ebecc8ac817c731e48bc7a5634e5bb85",
+          "sourceSha256": "d4102476b7ff7854759130645fe7480823d2c4dd5287441e44b4afee980aae34"
+        },
+        "native/ios/include/natively_ios.h": {
+          "beforeSha256": "028b764c93f4af16788b1dd7ef20d8fd165ba8732c7a66d9119701a1522911f8",
+          "sourceSha256": "421c03c83f688619c915b06c3ce471b663e350b5a3953f9cb33d6571d04d1164"
+        },
+        "packages/natively/lib/natively.dart": {
+          "beforeSha256": "b0407b04ee0220552826d9dcc96a29db068a5be7b1702db743b83eaeb383f22f",
+          "sourceSha256": "4f5508a9544400c2a23b098146d4e8cd0b4e81c0f003a157eacc4fc245886229",
+          "installedSha256": "5c321d26a9067d1dd9ca3e5130b4ee31de5d1cc05d9b479a00dc359321ed2140"
+        },
+        "packages/natively/lib/src/ffi_measurement_service.dart": {
+          "beforeSha256": "e8e34249fab493726f644f284e952b17cb420d81c6c19544f2c427c4afa043ea",
+          "sourceSha256": "888d5481b0bb4b847762e73ef8405ca1f81d28876603321eb9a4a1781c0ca9a9"
+        },
+        "packages/natively_ffi/lib/src/transport/bindings.dart": {
+          "beforeSha256": "f958017014ab010123e08537651322b383c2e9bd2e1cef2eea7e7a256431d4da",
+          "sourceSha256": "1b9fb1b6d0fa9d8c9560e1056687431724904dba31d96d74ea43a594a4f4d187"
+        },
+        "packages/natively_ffi/lib/src/transport/ffi_measurement_transport.dart": {
+          "beforeSha256": "a6606ab8d6257eb3dfab295522ce9d72f29c13d6b87cf0eac5edf0c3c145e978",
+          "sourceSha256": "6b26bbfd5b9dff20011b6afd5e82c0228daa744d2e7be00af354b8db808aca56"
+        },
+        "packages/natively_ffi/lib/src/wire/measurement_decoder.dart": {
+          "beforeSha256": "302f6c0456780617f44515402566e86fcfcce3991e3f6c81e97f5328058ce2c2",
+          "sourceSha256": "223898039b23af051a2439f432f2ac9e11fcfc0685182160d0654a0676388ea2"
+        },
+        "packages/natively_layout/lib/src/intrinsic_measurement.dart": {
+          "beforeSha256": "da9d5e60f96f4ff5874c89df56a0e12426f15b9ae904cd069e44c7809748fa84",
+          "sourceSha256": "d4919c0c1e25203b672abd0ccbe6b6f62b0a28878415267e3742658aa4cdaa13"
+        },
+        "packages/natively_widgets/lib/src/glass.dart": {
+          "beforeSha256": "8074785a3038318b8da324c00323a5e8e3e8b30f7fa424273f8bf2ac70ce6c24",
+          "sourceSha256": "a81ccb8b27fcee33420ac0b46336de96f767b8c3846427e3212e041a53f9d222"
+        }
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "source": "2,636 Dart package tests passed. UIKit host tests covered committed frames, retained identities, and decorative exit replicas.",
+        "runtime": "iPhone 18 Pro Max with iOS 27.0 simulator. UIKit glass split and collapse verified for Icon, Text and Image. The icon transition was compared against the supplied SwiftUI sample.",
+        "builds": "FreshLine debug iOS simulator and Android APK built in an isolated copy with preserved standalone application identifiers and this SDK overlay.",
+        "scope": "The Account glass toggle uses the new Natively API. Existing standalone SDK and application edits were preserved."
+      }
+    },
+    {
+      "name": "GlassContainer.symbol convenience constructor",
+      "sourceRevision": "006b0eb094311985a4c5aa4fdc9d1b8aef1575d8",
+      "parentSnapshotSha256": "9bbe22daae2ebe29157a4fb12f5790ecf6738b83e1703fe7abd0acf1d26882bb",
+      "files": {
+        "packages/natively_widgets/lib/src/glass.dart": {
+          "beforeSha256": "a81ccb8b27fcee33420ac0b46336de96f767b8c3846427e3212e041a53f9d222",
+          "sourceSha256": "780f536c252b27e51fd0492c70ffafe24643030d73ff8e9b343c7507c3b587c6"
+        }
+      },
+      "verification": "2,039 widget and public package tests passed. The original const GlassGroup example ran against FreshLine's vendored SDK package configuration."
+    },
+    {
+      "name": "Android native system, palette and theme colors",
+      "parentSnapshotSha256": "d658a1c236656de86f7b7ea4c23278a20b6ca6f8daf15d1d0f4ac8862f4011b6",
+      "files": {
+        "packages/natively_foundation/lib/src/color.dart": {
+          "beforeSha256": "71e0b58920cb79bc871f6fb1fde7d4e74698ba87151d0fd725aaf9a32f7bcee0",
+          "sourceSha256": "ffa644d542844b72f891595bf314fe2767a6853f271628098faaf9e1eb70419e",
+          "vendorSha256": "ffa644d542844b72f891595bf314fe2767a6853f271628098faaf9e1eb70419e"
+        },
+        "packages/natively_foundation/lib/src/color_description.dart": {
+          "beforeSha256": "800be493b408bd9c466699f0c977b0cf305b278cae4436d66088a6b677e35774",
+          "sourceSha256": "88b936f747bc45492baa72b3aee70a5d8ab16c4716056f1c4ef8e540feeed909",
+          "vendorSha256": "88b936f747bc45492baa72b3aee70a5d8ab16c4716056f1c4ef8e540feeed909"
+        },
+        "packages/natively_ffi/lib/src/transport/ffi_color_service.dart": {
+          "beforeSha256": "b65b378d9971d69f2c75894a3e5d47594605724fd702524fc014fb64d8873c19",
+          "sourceSha256": "cf4f5f7ae982be981e3d3b6424926386ac287aafb40a46bd0c02ae789f113b77",
+          "vendorSha256": "cf4f5f7ae982be981e3d3b6424926386ac287aafb40a46bd0c02ae789f113b77"
+        },
+        "packages/natively/lib/natively.dart": {
+          "beforeSha256": "5c321d26a9067d1dd9ca3e5130b4ee31de5d1cc05d9b479a00dc359321ed2140",
+          "sourceSha256": "4f5508a9544400c2a23b098146d4e8cd0b4e81c0f003a157eacc4fc245886229",
+          "vendorSha256": "4f5508a9544400c2a23b098146d4e8cd0b4e81c0f003a157eacc4fc245886229"
+        },
+        "packages/natively_widgets/lib/src/color_resolution.dart": {
+          "beforeSha256": "28081becdbe54e7175e57e87658d90bcb22ab2bd4da1f7b8f3b172d28c3e2dda",
+          "sourceSha256": "4b22e808a1e599f400b6a04bd828d9d308d00ca4dbe61e49e85cc7099a38c508",
+          "vendorSha256": "4b22e808a1e599f400b6a04bd828d9d308d00ca4dbe61e49e85cc7099a38c508"
+        },
+        "packages/natively_widgets/lib/src/native_control.dart": {
+          "beforeSha256": "e3093979c4aa276a523d655764425723650838ca28bb5545241d289db839f8f9",
+          "sourceSha256": "2125ab2c6caa346f854a0a88a5a48fb4588ab4ff404f7758cd9c513c9a04bd04",
+          "vendorSha256": "2125ab2c6caa346f854a0a88a5a48fb4588ab4ff404f7758cd9c513c9a04bd04"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyColor.kt": {
+          "beforeSha256": "4ed431ea1db3dcbf55687aab41e7950f1122afac7641df47d8c77152a9fbaaac",
+          "sourceSha256": "f705a532910ec98f706bd639cec8b698a1f4d648babd9fbbf623884d7dcb66fe",
+          "vendorSha256": "f705a532910ec98f706bd639cec8b698a1f4d648babd9fbbf623884d7dcb66fe"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyAndroidHost.kt": {
+          "beforeSha256": "b7a09d561c693e63ceca53f990ce1d33a2c500dc34dd9fc1c5766865e6fc3e1d",
+          "sourceSha256": "4efe1e631c94199e78cb183dcb09af491755844eb34196bbe960bdca309d64cf",
+          "vendorSha256": "4efe1e631c94199e78cb183dcb09af491755844eb34196bbe960bdca309d64cf"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyBoxDecorationDrawable.kt": {
+          "beforeSha256": "dc20778eb1f5ef5e571330c5d6a3ed76909925ea9a4736e6ff63d0090d2cb495",
+          "sourceSha256": "8eda57217496cca93921ccbc2efa19afb6e83d0fa3dd7fd7337a5632d530535e",
+          "vendorSha256": "8eda57217496cca93921ccbc2efa19afb6e83d0fa3dd7fd7337a5632d530535e"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyTextStyleResolver.kt": {
+          "beforeSha256": "b23d5b2713b7a5a0b7cc07af335991b432eff82aae24d24e1eb311f2c103c82e",
+          "sourceSha256": "7ac734c89a4240de0e5ef68a59dbfaaf9f78bf81627658143347b619576093e4",
+          "vendorSha256": "7ac734c89a4240de0e5ef68a59dbfaaf9f78bf81627658143347b619576093e4"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyMeasurementHost.kt": {
+          "beforeSha256": "7112fa209914aff1ad56e9285ed2c1db50de6b62b7daa9abf8947aa36e192e5f",
+          "sourceSha256": "ece1c94f6ff9a16e70af19b1c184e3a264717296edd0902bbc2d5baebf1f39fc",
+          "vendorSha256": "ece1c94f6ff9a16e70af19b1c184e3a264717296edd0902bbc2d5baebf1f39fc"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyCircularProgress.kt": {
+          "beforeSha256": "cdd935d4a462e0d37758bd1fd082e9b178fc18000f7c9ff7acab88169cf10a28",
+          "sourceSha256": "8ebff611e70fba2f8f80d1e98499ec1fac4e6ce1bba7c22a3dcb50226f559a7c",
+          "vendorSha256": "8ebff611e70fba2f8f80d1e98499ec1fac4e6ce1bba7c22a3dcb50226f559a7c"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyAppBarSearch.kt": {
+          "beforeSha256": "adaa157006476dc1963851155756ff0c63078cb80df4f222a55013191290fc89",
+          "sourceSha256": "c77075a10fe263949bcc8ae938b09716228d1b3b6fbef3dd99c831a8e6201b0e",
+          "vendorSha256": "c77075a10fe263949bcc8ae938b09716228d1b3b6fbef3dd99c831a8e6201b0e"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyThemePalette.kt": {
+          "beforeSha256": "4d59db69833d78bdc8aacefda5fd2ead89a2e678596fb3fe6d1dd4ff50c0c097",
+          "sourceSha256": "e698cff9a3e53560abbe41f2fa06c69005ab2af9545659110a8a07ecddb9f3d9",
+          "vendorSha256": "e698cff9a3e53560abbe41f2fa06c69005ab2af9545659110a8a07ecddb9f3d9"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyNativeMenu.kt": {
+          "beforeSha256": "37dbe5b543e6c4a8e1fd84c43d542800c732ff20eb21951555b12c67bf538111",
+          "sourceSha256": "2e028a6bf8063c6a706da1d0a251984ceac643fadd4fba85cf36f251bdb3fcfd",
+          "vendorSha256": "2e028a6bf8063c6a706da1d0a251984ceac643fadd4fba85cf36f251bdb3fcfd"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyTabShell.kt": {
+          "beforeSha256": "f31f25f3f05355090983204e27debf77d9e8bd446a7ddd04a3520a85d5bfef78",
+          "sourceSha256": "65b982c908261dd2b4bff073fe7517575f9c774e2c0a9ce251fcec894876f420",
+          "vendorSha256": "65b982c908261dd2b4bff073fe7517575f9c774e2c0a9ce251fcec894876f420"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyAppBar.kt": {
+          "beforeSha256": "3f98374d4c1c017639fa46e106ba50c31985c0a161d82e95a164cfd843ac8b73",
+          "sourceSha256": "d85d675b280f23e6ddce04d19cc48d94ad93224da93b83d8bb5627c504988eb7",
+          "vendorSha256": "d85d675b280f23e6ddce04d19cc48d94ad93224da93b83d8bb5627c504988eb7"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyGlassSurface.kt": {
+          "beforeSha256": "a2126debbac7e4b8205cf9b0053c0ead78a29a61eba2abd264b926ba2b88aaa7",
+          "sourceSha256": "3985cbce3ee4bc3e967890fb0adc8d1f5cc48190af07da2c2080e1f5c0a98854",
+          "vendorSha256": "3985cbce3ee4bc3e967890fb0adc8d1f5cc48190af07da2c2080e1f5c0a98854"
+        },
+        "native/android/src/main/cpp/natively_android_jni.cpp": {
+          "beforeSha256": "77094e8819da1315bd20f65b839c00c8cb5ee5f88f56a41c9e1edf10e64fcddd",
+          "sourceSha256": "e1a3863648163d1cbf963ea040cdef2110449afd1f7dfc07db0d5073163e4b1d",
+          "vendorSha256": "942db33500d15d29009a0f7cfb0e0163894c4b58421f4fc656ffb8f838e1c2a1"
+        },
+        "native/android/include/natively_android.h": {
+          "beforeSha256": "6e954116b2c6116f158f901fa12cc3c3119dd2529f147494189e02ee89b5f60c",
+          "sourceSha256": "095c15e732bfbf3670dda8cd5e0c28e0db37b1a838606d62aa66b5c734c1cf28",
+          "vendorSha256": "095c15e732bfbf3670dda8cd5e0c28e0db37b1a838606d62aa66b5c734c1cf28"
+        },
+        "packages/natively/doc/colors.md": {
+          "beforeSha256": "9896c9635bb3d6d38e974f340d7c3a042ff12d4d6acd02e6133b04ae7a766e13",
+          "sourceSha256": "b18dc65f348281edcefde7fc0a941d0e6106dffc0ac3cb13f2b1b5383c3db9c8",
+          "vendorSha256": "b18dc65f348281edcefde7fc0a941d0e6106dffc0ac3cb13f2b1b5383c3db9c8"
+        },
+        "packages/natively_foundation/lib/src/android_color.dart": {
+          "beforeSha256": null,
+          "sourceSha256": "5ff71f5c92e6f5b5df3fc1b4b5b13ac758a33e9f08611024e9b5fb221a8fd11a",
+          "vendorSha256": "5ff71f5c92e6f5b5df3fc1b4b5b13ac758a33e9f08611024e9b5fb221a8fd11a"
+        },
+        "packages/natively/doc/android_colors.md": {
+          "beforeSha256": null,
+          "sourceSha256": "f54dd883f8573e2f2c176069dd516d7a0db02e1523335df2c1e5fac0562b0101",
+          "vendorSha256": "f54dd883f8573e2f2c176069dd516d7a0db02e1523335df2c1e5fac0562b0101"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyAndroidBridge.kt": {
+          "beforeSha256": "17255ba62e2bce5b2e53d3b16c0ce4cce23987862cc865f1678e6fd41b0f5b70",
+          "sourceSha256": "21f05daa16531bb1aac904b67ea1c74512806c6f90e51e83d99d73251238b0da",
+          "vendorSha256": "21f05daa16531bb1aac904b67ea1c74512806c6f90e51e83d99d73251238b0da"
+        }
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "dart": "3.13.2",
+        "dartTestsPassed": 3067,
+        "androidNativeTests": "28 API24/34 checks; zero failures",
+        "ios": "Existing visible iPhone18ProMax iOS27, light-dark-light UIKit fallbacks, snapshots, real editor and independent actions passed",
+        "android": "Existing visible Pixel9Pro API36, light-dark-light OS/theme reference comparisons, snapshots, editor and actions passed",
+        "website": "381 pages, 8610 search entries; Dartdoc zero warnings/errors; local links check passed before final support-ledger update",
+        "snapshotSha256": "1bad112d5d1e8af95971a0af4c6fb3fd14e023eeed7fbfbcc97b47d2d758035e",
+        "parentSnapshotSha256": "d658a1c236656de86f7b7ea4c23278a20b6ca6f8daf15d1d0f4ac8862f4011b6",
+        "authoredBuildInputSha256": "d5e1e0420ae4f13bc66eb74c099f1c4df32b090314d863d0ff21378a719150f3",
+        "authoredAtDeliverySha256": "46c36538ad0940c5a66ea1f2bfb4249e74ecc2c60b390e938eae6268f5895d85",
+        "concurrentAuthoredChangesSinceBuild": [
+          "lib/src/pages/workspace/tabs/account_tab.dart",
+          "lib/src/pages/workspace/widgets/morph_liquid_glass.dart",
+          "lib/src/pages/workspace/widgets/widgets.dart",
+          "lib/src/pages/workspace/widgets/account_glass_toggle.dart"
+        ],
+        "applicationId": "com.example.freshline",
+        "binarySha256": {
+          "ios/Runner": "60dd66865f8f39cb63d882584de496b2f477fb68e48577d8ff0e1795f89ae83f",
+          "ios/Runner.debug.dylib": "7f09a2a051cf7db72ea9dabfe905bbf35a8787280574fab64d17ad99bc0faf6e",
+          "ios/Frameworks/App.framework/flutter_assets/kernel_blob.bin": "253acebfe2d4174b8ea24838fcb53f60d209129199d20d8f2fbf9b1c39005afb",
+          "android/apk": "1e71446bc0dda58cb0b7aad83c58f17fd5738a97ca59f0946da6dc0c3b3924a3"
+        },
+        "limitations": "No new/headless device; no physical-device, actual older iOS, actual API24/34, Wear37.2, wallpaper UI change or spoken assistive-technology run. API24/34 native availability/state tests use Robolectric."
+      }
     }
   ],
   "verification": {
     "date": "2026-12-11",
     "dart": "3.13.2",
-    "command": "dart test packages -r expanded",
-    "passed": 3017,
-    "failed": 0,
-    "scope": "all workspace packages",
-    "android": {
-      "debugApk": "passed",
-      "nativeSheetAppearanceTests": 5,
-      "testSdks": [
-        24,
-        34
-      ],
-      "runner": "Robolectric",
-      "note": "Native checks reused successfully built Flutter assets while signin_page.dart had an in-progress edit. Device interaction was not exercised."
-    }
+    "dartTestsPassed": 3067,
+    "androidNativeTests": "28 API24/34 checks; zero failures",
+    "ios": "Existing visible iPhone18ProMax iOS27, light-dark-light UIKit fallbacks, snapshots, real editor and independent actions passed",
+    "android": "Existing visible Pixel9Pro API36, light-dark-light OS/theme reference comparisons, snapshots, editor and actions passed",
+    "website": "381 pages, 8610 search entries; Dartdoc zero warnings/errors; local links check passed before final support-ledger update",
+    "snapshotSha256": "1bad112d5d1e8af95971a0af4c6fb3fd14e023eeed7fbfbcc97b47d2d758035e",
+    "parentSnapshotSha256": "d658a1c236656de86f7b7ea4c23278a20b6ca6f8daf15d1d0f4ac8862f4011b6",
+    "authoredBuildInputSha256": "d5e1e0420ae4f13bc66eb74c099f1c4df32b090314d863d0ff21378a719150f3",
+    "authoredAtDeliverySha256": "46c36538ad0940c5a66ea1f2bfb4249e74ecc2c60b390e938eae6268f5895d85",
+    "concurrentAuthoredChangesSinceBuild": [
+      "lib/src/pages/workspace/tabs/account_tab.dart",
+      "lib/src/pages/workspace/widgets/morph_liquid_glass.dart",
+      "lib/src/pages/workspace/widgets/widgets.dart",
+      "lib/src/pages/workspace/widgets/account_glass_toggle.dart"
+    ],
+    "applicationId": "com.example.freshline",
+    "binarySha256": {
+      "ios/Runner": "60dd66865f8f39cb63d882584de496b2f477fb68e48577d8ff0e1795f89ae83f",
+      "ios/Runner.debug.dylib": "7f09a2a051cf7db72ea9dabfe905bbf35a8787280574fab64d17ad99bc0faf6e",
+      "ios/Frameworks/App.framework/flutter_assets/kernel_blob.bin": "253acebfe2d4174b8ea24838fcb53f60d209129199d20d8f2fbf9b1c39005afb",
+      "android/apk": "1e71446bc0dda58cb0b7aad83c58f17fd5738a97ca59f0946da6dc0c3b3924a3"
+    },
+    "limitations": "No new/headless device; no physical-device, actual older iOS, actual API24/34, Wear37.2, wallpaper UI change or spoken assistive-technology run. API24/34 native availability/state tests use Robolectric."
   },
   "snapshotSha256Algorithm": "SHA-256 of path-sorted shasum -a 256 manifest for files under native, packages and tool, excluding .dart_tool, build, .git and .DS_Store."
 }

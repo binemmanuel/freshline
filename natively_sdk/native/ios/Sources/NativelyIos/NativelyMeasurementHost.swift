@@ -749,18 +749,18 @@ public enum NativelyMeasurementHost {
         }
         if case .boolValue(let value)? = properties["buttonIOSNativeStyle"] { input.iosNativeStyle = value }
         for state in ["Disabled", "Highlighted", "Selected", "Focused"] {
-            if case .colorValue(let value)? = properties["buttonIOSForeground\(state)"] {
-                input.foregroundStates[state] = NativelyTextStyleResolver.resolveColor(value)
+            if let color = properties["buttonIOSForeground\(state)"]?.uiColor {
+                input.foregroundStates[state] = color
             }
-            if case .colorValue(let value)? = properties["buttonIOSBackground\(state)"] {
-                input.backgroundStates[state] = NativelyTextStyleResolver.resolveColor(value)
+            if let color = properties["buttonIOSBackground\(state)"]?.uiColor {
+                input.backgroundStates[state] = color
             }
         }
         if family == 2 && !title.isEmpty { throw ButtonFittingError.configuration }
         if properties["buttonFontFamily"] != nil { input.fontFamily = try string("buttonFontFamily") }
         if properties["semanticsLabel"] != nil { input.semanticsLabel = try string("semanticsLabel") }
-        if case .colorValue(let argb)? = properties["textColor"] {
-            input.foreground = NativelyTextStyleResolver.resolveColor(argb)
+        if let color = properties["textColor"]?.uiColor {
+            input.foreground = color
         }
         if properties["buttonPaddingMode"] != nil {
             let mode = try integer("buttonPaddingMode")
@@ -780,8 +780,8 @@ public enum NativelyMeasurementHost {
             throw ButtonFittingError.configuration
         }
         if case .boolValue(let resolved)? = properties["buttonResolvedForeground"] { input.resolvedForeground = resolved }
-        if case .colorValue(let argb)? = properties["buttonBackground"] { input.background = NativelyTextStyleResolver.resolveColor(argb) }
-        if case .colorValue(let argb)? = properties["buttonOverlay"] { input.overlay = NativelyTextStyleResolver.resolveColor(argb) }
+        if let color = properties["buttonBackground"]?.uiColor { input.background = color }
+        if let color = properties["buttonOverlay"]?.uiColor { input.overlay = color }
         if let value = properties["buttonVerticalAlignment"] {
             guard case .doubleValue(let vertical) = value, [-1.0, 0.0, 1.0].contains(vertical) else { throw ButtonFittingError.configuration }
             input.verticalAlignment = Int(vertical)
@@ -828,13 +828,13 @@ public enum NativelyMeasurementHost {
                 guard input.iconSelector.isEmpty, weight == 0, scalar == 0, !mirror else { throw ButtonFittingError.configuration }
             }
         }
-        if case .colorValue(let argb)? = properties["buttonIconColor"] { input.iconColor = NativelyTextStyleResolver.resolveColor(argb) }
+        if let color = properties["buttonIconColor"]?.uiColor { input.iconColor = color }
         if case .doubleValue(let width)? = properties["buttonBorderWidth"] {
             guard width.isFinite, width >= 0 else { throw ButtonFittingError.configuration }
             input.borderWidth = width
             input.borderWidthSpecified = true
         }
-        if case .colorValue(let argb)? = properties["buttonBorderColor"] { input.borderColor = NativelyTextStyleResolver.resolveColor(argb) }
+        if let color = properties["buttonBorderColor"]?.uiColor { input.borderColor = color }
         if properties["buttonShape"] != nil {
             let shape = try integer("buttonShape")
             guard (1...2).contains(shape) else { throw ButtonFittingError.configuration }
@@ -1005,8 +1005,8 @@ public enum NativelyMeasurementHost {
         input.iconCodePoint = UInt32(scalar)
         input.iconSize = size
         input.iconMirror = mirror
-        if case .colorValue(let color)? = properties["buttonIconColor"] ?? properties["textColor"] {
-            input.iconColor = NativelyTextStyleResolver.resolveColor(color)
+        if let color = (properties["buttonIconColor"] ?? properties["textColor"])?.uiColor {
+            input.iconColor = color
         }
         if case .stringValue(let label)? = properties["semanticsLabel"] { input.semanticsLabel = label }
         if case .boolValue(let selected)? = properties["buttonSelected"] { input.selected = selected }
@@ -1014,19 +1014,21 @@ public enum NativelyMeasurementHost {
         if let value = properties["buttonIOSBarForegroundColor"] {
             guard #available(iOS 26.0, *),
                   properties["buttonIOSBarProminent"] == .boolValue(true),
-                  case .colorValue(let color) = value else {
+                  let color = value.uiColor else {
                 throw ButtonFittingError.configuration
             }
             // A prominent item's tint controls its fill. Supply authored ink
             // through the symbol image while UIKit keeps the toolbar surface.
             prepared.iconImage = prepared.iconImage?.withTintColor(
-                NativelyTextStyleResolver.resolveColor(color), renderingMode: .alwaysOriginal
+                color, renderingMode: .alwaysOriginal
             )
         }
         return prepared
     }
 
     static func validButtonProperty(_ name: String, _ value: NativelyValue) -> Bool {
+        if ["textColor", "buttonIconColor"].contains(name),
+           value.colorDescription?.canBeViewTint == false { return false }
         if name == "nativeTheme" {
             if value == .nullValue { return true }
             guard case .stringValue(let encoded) = value else { return false }
@@ -1036,7 +1038,7 @@ public enum NativelyMeasurementHost {
             ["Disabled", "Highlighted", "Selected", "Focused"].contains { name == "buttonIOS\(group)\($0)" }
         }) {
             if case .nullValue = value { return true }
-            if case .colorValue = value { return true }
+            if value.isColorValue { return true }
             return false
         }
         let known = ["buttonIOSNativeStyle", "buttonIOSAppearance", "buttonIOSCornerStyle", "title", "semanticsLabel", "buttonFontFamily", "buttonResourceIdentity", "buttonLocale",
@@ -1057,7 +1059,7 @@ public enum NativelyMeasurementHost {
             if case .intValue = value { return true }
         case "buttonDensity", "buttonFontSize", "buttonTextScale", "buttonPaddingLeft", "buttonPaddingTop", "buttonPaddingRight", "buttonPaddingBottom", "buttonVisualInsetX", "buttonVisualInsetY", "buttonVerticalAlignment", "buttonIconSize", "buttonIconGap", "buttonBorderWidth", "buttonCornerRadius":
             if case .doubleValue = value { return true }
-        case "textColor", "buttonBackground", "buttonOverlay", "buttonIconColor", "buttonBorderColor": if case .colorValue = value { return true }
+        case "textColor", "buttonBackground", "buttonOverlay", "buttonIconColor", "buttonBorderColor": if value.isColorValue { return true }
         case "buttonIOSNativeStyle", "enabled", "buttonResolvedForeground", "buttonFocusTarget", "buttonCanRequestFocus", "buttonIconMirror", "buttonClip", "buttonSemanticRole", "buttonEnableFeedback", "buttonSelected", "buttonSelectable": if case .boolValue = value { return true }
         case "buttonAttributedTitle": if case .attributedText = value { return true }
         default: return false
@@ -3051,4 +3053,12 @@ public func natively_ios_glass_fallback_version() -> UInt32 {
     #else
     return 0
     #endif
+}
+
+@_cdecl("natively_ios_glass_morph_version")
+public func natively_ios_glass_morph_version() -> UInt32 {
+    #if canImport(UIKit)
+    if #available(iOS 26.0, *) { return 1 }
+    #endif
+    return 0
 }

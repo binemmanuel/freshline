@@ -113,6 +113,7 @@ class NativelyAndroidHost(
 
     private sealed class PlatformNode {
         var nativeMenu: NativelyNativeMenu? = null
+        val adaptivePaint = LinkedHashMap<String, NativelyValue>()
         class NativeView(var view: View) : PlatformNode()
         class NativeItem(val itemId: Int) : PlatformNode() {
             var item: MenuItem? = null
@@ -1473,16 +1474,18 @@ class NativelyAndroidHost(
     )
     val textStyles = HashMap<Long, TextViewStyle>()
 
-    data class BorderSideConfig(val width: Double = 0.0, val color: Long = 0L, val style: Int = 1)
-    data class ShadowConfig(val color: Long = 0L, val dx: Double = 0.0, val dy: Double = 0.0, val blur: Double = 0.0, val spread: Double = 0.0, val style: Int = 0)
+    data class BorderSideConfig(val width: Double = 0.0, val color: Long = 0L, val style: Int = 1, val colorValue: NativelyColor? = null)
+    data class ShadowConfig(val color: Long = 0L, val dx: Double = 0.0, val dy: Double = 0.0, val blur: Double = 0.0, val spread: Double = 0.0, val style: Int = 0, val colorValue: NativelyColor? = null)
 
     class NodeDecorationState {
         var backgroundColor: Long? = null
+        var backgroundColorValue: NativelyColor? = null
         var groupedSectionList = false
         var groupedCanvasUnderlay: Drawable? = null
         var editorVisualHeight: Double? = null
         var borderWidth: Double? = null
         var borderColor: Long? = null
+        var borderColorValue: NativelyColor? = null
         var borderStyle: Int = 1
         var perSideBorders: Array<BorderSideConfig>? = null
         var borderRadius: Double = 0.0
@@ -1492,6 +1495,7 @@ class NativelyAndroidHost(
         var clipBehavior: Int = 0
         var gradientType: String? = null
         var gradientColors: String? = null
+        var gradientColorValues: List<NativelyColor>? = null
         var gradientStops: String? = null
         var shadows = ArrayList<ShadowConfig>()
         var imageCenterSlice: android.graphics.RectF? = null
@@ -1938,6 +1942,7 @@ class NativelyAndroidHost(
                 it.apply(it.properties, liveMaterialTheme(it.context))
             }
         }
+        refreshAdaptiveColorPaint()
         lastEnvironmentSnapshot = snapshot
         lastPublishedSystemColorSchemes = systemColorSchemes
         val bytes = snapshot.encodeRoot()
@@ -1945,9 +1950,48 @@ class NativelyAndroidHost(
         return true
     }
 
-    /**
-     * Readiness follows the currently attached platform container.
-     */
+    /** Re-resolve retained paint using native configuration, without a Dart commit. */
+    internal fun refreshAdaptiveColorPaint() {
+        for ((id, view) in registry.toMap()) {
+            val retained = platformNodes[id]?.adaptivePaint.orEmpty()
+            val adaptive = retained.filterValues(NativelyColor::hasAndroidSource)
+            if (adaptive.isEmpty()) continue
+            view.context.theme.rebase()
+            if (view is NativelyAppBar) {
+                view.applyTheme((retained["nativeTheme"] as? NativelyValue.StringValue)?.let {
+                    NativelyThemePalette.decode(it.value, view.context)
+                }, NativelyAppBarPaint.from(configuredButtonProperties[id].orEmpty(), view.context))
+                applyAppBarDefaults(id, view.toolbar)
+                continue
+            }
+            if (view is NativelyAppBarSearch) { view.refreshAdaptiveColorPaint(); continue }
+            if (view is NativelyCircularProgress) { view.refreshAdaptiveColorPaint(); continue }
+            if (view is MaterialButton && id in configuredButtonProperties) {
+                val input = NativelyMeasurementHost.buttonConfiguration(view.context, configuredButtonProperties.getValue(id))
+                val template = NativelyMeasurementHost.makeConfiguredButton(view.context, input)
+                NativelyMeasurementHost.applyConfiguredButton(view, template,
+                    foregroundChanged = true, backgroundChanged = true, overlayChanged = true,
+                    resourceChanged = false, contentChanged = false, iconChanged = true, strokeChanged = true)
+                continue
+            }
+            for ((name, value) in adaptive) {
+                if (name == "nativeTheme") {
+                    val theme = (value as? NativelyValue.StringValue)?.let { NativelyThemePalette.decode(it.value, view.context) }
+                    when (view) {
+                        is NativelyNavigationBar -> view.applyTheme(theme)
+                        is NativelyTabShell -> view.applyTheme(theme)
+                        is NativelyViewGroup -> {
+                            view.stockAlertTheme = theme
+                            pageNavigators.values.forEach { it.updateStockAlertAppearance(id) }
+                        }
+                    }
+                } else applyProperty(view, id, name, value)
+            }
+            view.invalidate()
+        }
+    }
+
+    /** Readiness follows the currently attached platform container. */
     val isHostReady: Boolean
         get() = rootView != null
 
@@ -2836,6 +2880,12 @@ class NativelyAndroidHost(
             context, associations, shadowTypes, shadowParents, shadowPreferred, shadowButtonProperties
         )
 
+        for ((id, paint) in shadowButtonProperties + shadowProgress + shadowSearch) {
+            platformNodes[id]?.adaptivePaint?.apply {
+                clear()
+                putAll(paint.filterValues(NativelyColor::hasAndroidSource))
+            }
+        }
         shadowProgress.forEach { (id, p) -> (registry[id] as? NativelyCircularProgress)?.configure(p) }
 
         applyPreparedAppBars(
@@ -3002,7 +3052,7 @@ class NativelyAndroidHost(
                 }
                 hostedSizes[id] = NativelyMeasurementHost.fitHostedButton(context, input, properties)
             } else {
-                val input = NativelyMeasurementHost.barItemConfiguration(buttonProperties)
+                val input = NativelyMeasurementHost.barItemConfiguration(buttonProperties, context)
                 preparedItems[id] = input to barItemImage(context, input)
             }
         }
@@ -3046,7 +3096,7 @@ class NativelyAndroidHost(
                     if (properties["buttonHostedControl"] == NativelyValue.IntValue(1)) {
                         val input = NativelyMeasurementHost.hostedButtonConfiguration(context, buttonProperties)
                         NativelyMeasurementHost.fitHostedButton(context, input, properties)
-                    } else barItemImage(context, NativelyMeasurementHost.barItemConfiguration(buttonProperties))
+                    } else barItemImage(context, NativelyMeasurementHost.barItemConfiguration(buttonProperties, context))
                     continue
                 }
                 val input = NativelyMeasurementHost.buttonConfiguration(context, properties)
@@ -3335,7 +3385,10 @@ class NativelyAndroidHost(
                     val view = registry[cmd.id] ?: continue
                     if (cmd.name == "navigationArtwork") continue
                     if (cmd.name == "nativeTheme") {
-                        val theme = (cmd.value as? NativelyValue.StringValue)?.let { NativelyThemePalette.decode(it.value) }
+                        platformNodes[cmd.id]?.adaptivePaint?.let {
+                            if (NativelyColor.hasAndroidSource(cmd.value)) it[cmd.name] = cmd.value else it.remove(cmd.name)
+                        }
+                        val theme = (cmd.value as? NativelyValue.StringValue)?.let { NativelyThemePalette.decode(it.value, view.context) }
                         if (view is NativelyNavigationBar) { view.applyTheme(theme); continue }
                         if (view is NativelyTabShell) { view.applyTheme(theme); continue }
                         if (shadowTypes[cmd.id] == "UIView" && view is NativelyViewGroup) {
@@ -3613,6 +3666,10 @@ class NativelyAndroidHost(
         for ((id, template) in preparedButtons) {
             val button = eventView(id) as? Button ?: return NativelyWireError.INVALID_PROPERTY_TYPE
             val properties = shadowButtonProperties[id].orEmpty()
+            platformNodes[id]?.adaptivePaint?.apply {
+                clear()
+                putAll(properties.filterValues(NativelyColor::hasAndroidSource))
+            }
             if (button !== template && button is MaterialButton && template is MaterialButton) {
                 val previous = configuredButtonProperties[id].orEmpty()
                 val resourceChanged = listOf(
@@ -4199,8 +4256,8 @@ if (entry is PlatformNode.NativeView) {
         return explicit ?: ambient
     }
 
-    private fun appBarLabelColor(properties: Map<String, NativelyValue>, prefix: String): Int? =
-        (properties[prefix + "textColor"] as? NativelyValue.ColorValue)?.argb?.toInt()
+    private fun appBarLabelColor(properties: Map<String, NativelyValue>, prefix: String, context: Context? = this.context): Int? =
+        properties[prefix + "textColor"].paintArgb(context)
 
     private fun appBarLabel(
         bar: Toolbar, properties: Map<String, NativelyValue>, prefix: String, spanForeground: Boolean,
@@ -4300,7 +4357,7 @@ if (entry is PlatformNode.NativeView) {
                 value is NativelyValue.IntValue && value.value in 1L..2L
             else -> if (name.startsWith("appBarSubtitle.")) when (name.removePrefix("appBarSubtitle.")) {
                 "text", "fontFamily" -> value is NativelyValue.NullValue || value is NativelyValue.StringValue
-                "textColor" -> value is NativelyValue.NullValue || value is NativelyValue.ColorValue
+                "textColor" -> value is NativelyValue.NullValue || value.isPaintColor
                 "fontSize" -> value is NativelyValue.NullValue || value is NativelyValue.DoubleValue &&
                     value.value.isFinite() && value.value > 0.0 && value.value <= 4096.0
                 "fontWeight" -> value is NativelyValue.NullValue || value is NativelyValue.IntValue &&
@@ -4315,7 +4372,7 @@ if (entry is PlatformNode.NativeView) {
             (value is NativelyValue.NullValue || value is NativelyValue.DoubleValue && value.value.isFinite() && value.value >= 0.0 &&
                 ceil(value.value * density) <= 0x3fffffff)
         return when (name) {
-            "backgroundColor" -> value is NativelyValue.ColorValue || value is NativelyValue.NullValue
+            "backgroundColor" -> value.isPaintColor || value is NativelyValue.NullValue
             "opacity" -> when (value) {
                 is NativelyValue.DoubleValue -> value.value in 0.0..1.0
                 is NativelyValue.NullValue -> true
@@ -4330,7 +4387,7 @@ if (entry is PlatformNode.NativeView) {
             "title" -> (viewType == null || isButtonType(viewType)) &&
                     (value is NativelyValue.StringValue || value is NativelyValue.NullValue)
             "textColor" -> (viewType == null || isAnyTextType(viewType)) &&
-                    (value is NativelyValue.ColorValue || value is NativelyValue.NullValue)
+                    (value.isPaintColor || value is NativelyValue.NullValue)
             "maxLines" -> (viewType == null || viewType == "NativeParagraph" || viewType == "UILabel" || viewType == "UITextView") &&
                     (value is NativelyValue.NullValue || value is NativelyValue.IntValue && value.value in 1L..Int.MAX_VALUE.toLong())
             "textSoftWrap" -> (viewType == null || viewType == "NativeParagraph" || viewType == "UITextView") &&
@@ -4367,9 +4424,11 @@ if (entry is PlatformNode.NativeView) {
             "semanticsLabel" -> (viewType == null || isAnyTextType(viewType)) &&
                     (value is NativelyValue.StringValue || value is NativelyValue.NullValue)
             "borderWidth" -> (value is NativelyValue.DoubleValue && value.value >= 0.0) || value is NativelyValue.NullValue
-            "borderColor" -> value is NativelyValue.ColorValue || value is NativelyValue.NullValue
+            "borderColor" -> value.isPaintColor || value is NativelyValue.NullValue
             "borderStyle" -> value is NativelyValue.IntValue || value is NativelyValue.NullValue
-            "borders" -> value is NativelyValue.StringValue || value is NativelyValue.NullValue
+            "borders" -> value is NativelyValue.NullValue || value is NativelyValue.StringValue &&
+                (!value.value.trimStart().startsWith("[") || runCatching { decodeColorBorders(value.value) }.isSuccess)
+
             "borderRadius" -> (value is NativelyValue.DoubleValue && value.value >= 0.0) || value is NativelyValue.NullValue
             "borderRadiusCorners" -> value is NativelyValue.StringValue || value is NativelyValue.NullValue
             "shape" -> (value is NativelyValue.IntValue && value.value in 0L..2L) || value is NativelyValue.NullValue
@@ -4387,9 +4446,12 @@ if (entry is PlatformNode.NativeView) {
                 is NativelyValue.NullValue -> true
                 else -> false
             }
-            "gradientColors", "gradientStops" -> value is NativelyValue.StringValue || value is NativelyValue.NullValue
+            "gradientColors" -> value is NativelyValue.NullValue || value is NativelyValue.StringValue &&
+                (!value.value.trimStart().startsWith("[") || runCatching { NativelyColor.decodeList(value.value) }.isSuccess)
+            "gradientStops" -> value is NativelyValue.StringValue || value is NativelyValue.NullValue
+
             "shadows" -> when (value) {
-                is NativelyValue.StringValue -> hasOnlyNormalBlurStyles(value.value)
+                is NativelyValue.StringValue -> if (value.value.trimStart().startsWith("[")) runCatching { decodeColorShadows(value.value) }.isSuccess else hasOnlyNormalBlurStyles(value.value)
                 is NativelyValue.NullValue -> true
                 else -> false
             }
@@ -4418,7 +4480,7 @@ if (entry is PlatformNode.NativeView) {
             "placeholder" -> (viewType == null || isEditableTextType(viewType)) &&
                 (value is NativelyValue.StringValue || value is NativelyValue.NullValue)
             "placeholderColor" -> (viewType == null || isEditableTextType(viewType)) &&
-                (value is NativelyValue.ColorValue || value is NativelyValue.NullValue)
+                (value.isPaintColor || value is NativelyValue.NullValue)
             "placeholderFontSize" -> (viewType == null || isEditableTextType(viewType)) &&
                 ((value is NativelyValue.DoubleValue && value.value > 0.0) || value is NativelyValue.NullValue)
             "placeholderFontWeight" -> (viewType == null || isEditableTextType(viewType)) &&
@@ -4460,7 +4522,65 @@ if (entry is PlatformNode.NativeView) {
         }
     }
 
+    private fun decodeColorBorders(encoded: String): Array<BorderSideConfig> {
+        val rows = NativelyColor.descriptorItems(encoded)
+        require(rows.length() == 4)
+        return Array(4) { index ->
+            val row = rows.getJSONArray(index)
+            require(row.length() == 3)
+            val width = NativelyColor.finiteNumber(row[0])
+            val style = NativelyColor.finiteNumber(row[2])
+            require(width >= 0 && (style == 0.0 || style == 1.0))
+            BorderSideConfig(width = width, style = style.toInt(), colorValue = NativelyColor.decodeRecord(row[1]))
+        }
+    }
+
+    private fun decodeColorShadows(encoded: String): ArrayList<ShadowConfig> {
+        val rows = NativelyColor.descriptorItems(encoded)
+        return ArrayList((0 until rows.length()).map { index ->
+            val row = rows.getJSONArray(index)
+            require(row.length() == 6)
+            val dx = NativelyColor.finiteNumber(row[1]); val dy = NativelyColor.finiteNumber(row[2])
+            val blur = NativelyColor.finiteNumber(row[3]); val spread = NativelyColor.finiteNumber(row[4])
+            require(blur >= 0 && NativelyColor.finiteNumber(row[5]) == 0.0)
+            ShadowConfig(dx = dx, dy = dy, blur = blur, spread = spread,
+                colorValue = NativelyColor.decodeRecord(row[0]))
+        })
+    }
+
     private fun applyProperty(view: View, nodeId: Long, name: String, value: NativelyValue) {
+        platformNodes[nodeId]?.adaptivePaint?.let { paint ->
+            if (NativelyColor.hasAndroidSource(value)) paint[name] = value else paint.remove(name)
+        }
+        if (value is NativelyValue.ExtendedColorValue) {
+            val text = when (view) {
+                is NativelyParagraph -> view.textView
+                is TextView -> view
+                else -> null
+            }
+            if (name == "textColor" && text != null) {
+                text.setTextColor(value.value.stateList(view.context))
+                textStyles.getOrPut(nodeId) { TextViewStyle() }.colorOverridden = true
+                return
+            }
+            if (name == "backgroundColor" || name == "borderColor") {
+                val state = getOrCreateDecorationState(nodeId)
+                if (name == "backgroundColor") {
+                    state.backgroundColorValue = value.value
+                    state.backgroundColor = null
+                } else {
+                    state.borderColorValue = value.value
+                    state.borderColor = null
+                }
+                applyDecoration(view, nodeId)
+            } else {
+                // These existing control setters accept sRGB integers. Conversion
+                // does not replace the control or its native state selection.
+                applyProperty(view, nodeId, name, NativelyValue.ColorValue(value.value.toArgb(view.context, view.drawableState).toLong() and 0xffffffffL))
+            }
+            return
+        }
+
         if (view is NativelyRefreshViewport && name == "refreshing" && value is NativelyValue.BoolValue) {
             view.applyRefreshing(value.value)
             return
@@ -4532,16 +4652,18 @@ if (entry is PlatformNode.NativeView) {
                 applyDecoration(view, nodeId)
             }
             "glassAppearance" -> if (view is NativelyGlassSurface) {
-                view.applyAppearance((value as? NativelyValue.StringValue)?.value?.let(GlassAppearance::decode))
+                view.applyAppearance((value as? NativelyValue.StringValue)?.value?.let { GlassAppearance.decode(it, view.context) })
             }
             "backgroundColor" -> when (value) {
                 is NativelyValue.ColorValue -> {
                     val state = getOrCreateDecorationState(nodeId)
+                    state.backgroundColorValue = null
                     state.backgroundColor = value.argb
                     applyDecoration(view, nodeId)
                 }
                 is NativelyValue.NullValue -> {
                     val state = getOrCreateDecorationState(nodeId)
+                    state.backgroundColorValue = null
                     state.backgroundColor = null
                     applyDecoration(view, nodeId)
                 }
@@ -4873,11 +4995,13 @@ if (entry is PlatformNode.NativeView) {
                 is NativelyValue.ColorValue -> {
                     val state = getOrCreateDecorationState(nodeId)
                     state.borderColor = value.argb
+                    state.borderColorValue = null
                     applyDecoration(view, nodeId)
                 }
                 is NativelyValue.NullValue -> {
                     val state = getOrCreateDecorationState(nodeId)
                     state.borderColor = null
+                    state.borderColorValue = null
                     applyDecoration(view, nodeId)
                 }
                 else -> {}
@@ -4900,6 +5024,11 @@ if (entry is PlatformNode.NativeView) {
             "borders" -> when (value) {
                 is NativelyValue.StringValue -> {
                     val state = getOrCreateDecorationState(nodeId)
+                    if (value.value.trimStart().startsWith("[")) {
+                        state.perSideBorders = decodeColorBorders(value.value)
+                        applyDecoration(view, nodeId)
+                        return
+                    }
                     val sideStrings = value.value.split(";")
                     if (sideStrings.size == 4) {
                         fun parseSide(str: String): BorderSideConfig {
@@ -5022,11 +5151,13 @@ if (entry is PlatformNode.NativeView) {
                 is NativelyValue.StringValue -> {
                     val state = getOrCreateDecorationState(nodeId)
                     state.gradientColors = value.value
+                    state.gradientColorValues = if (value.value.trimStart().startsWith("[")) NativelyColor.decodeList(value.value) else null
                     applyDecoration(view, nodeId)
                 }
                 is NativelyValue.NullValue -> {
                     val state = getOrCreateDecorationState(nodeId)
                     state.gradientColors = null
+                    state.gradientColorValues = null
                     applyDecoration(view, nodeId)
                 }
                 else -> {}
@@ -5049,6 +5180,11 @@ if (entry is PlatformNode.NativeView) {
             "shadows" -> when (value) {
                 is NativelyValue.StringValue -> {
                     val state = getOrCreateDecorationState(nodeId)
+                    if (value.value.trimStart().startsWith("[")) {
+                        state.shadows = decodeColorShadows(value.value)
+                        applyDecoration(view, nodeId)
+                        return
+                    }
                     val parts = value.value.split(";")
                     val list = ArrayList<ShadowConfig>()
                     for (item in parts) {
@@ -5395,6 +5531,7 @@ if (entry is PlatformNode.NativeView) {
         val drawable = state.decorationDrawable ?: NativelyBoxDecorationDrawable(currentDensity).also {
             state.decorationDrawable = it
         }
+        drawable.colorContext = view.context
         drawable.updateDensity(currentDensity)
 
         val defaultCanvas = if (state.groupedSectionList &&
@@ -5404,6 +5541,7 @@ if (entry is PlatformNode.NativeView) {
                 com.google.android.material.R.attr.colorSurfaceContainerLow, Color.TRANSPARENT)
         } else null
         drawable.backgroundColor = state.backgroundColor?.toInt() ?: defaultCanvas.takeUnless { state.isForeground }
+        drawable.backgroundColorValue = state.backgroundColorValue
         drawable.visibleHeight = state.editorVisualHeight?.let { (it * currentDensity).toFloat() }
         drawable.shape = state.shape
         drawable.isClipOval = state.isClipOval
@@ -5411,9 +5549,11 @@ if (entry is PlatformNode.NativeView) {
         drawable.borderRadiusCorners = state.borderRadiusCorners?.map { NativelyDensity.toDevicePixels(it.toDouble(), currentDensity).toFloat() }?.toFloatArray()
         drawable.borderWidth = NativelyDensity.toDevicePixels(state.borderWidth ?: 0.0, currentDensity).toFloat()
         drawable.borderColor = state.borderColor?.toInt()
+        drawable.borderColorValue = state.borderColorValue
         drawable.borderStyle = state.borderStyle
         drawable.perSideBorders = state.perSideBorders
         drawable.gradientType = state.gradientType
+        drawable.gradientColorValues = state.gradientColorValues
         drawable.gradientColors = state.gradientColors?.split(",")?.mapNotNull { it.toLongOrNull()?.toInt() }?.toIntArray()
         drawable.gradientStops = state.gradientStops?.takeIf { it.isNotEmpty() }?.split(",")?.mapNotNull { it.toFloatOrNull() }?.toFloatArray()
         drawable.shadows = state.shadows
@@ -6404,7 +6544,7 @@ if (entry is PlatformNode.NativeView) {
         editor ?: return
         when (name) {
             "placeholderColor" -> editor.nativelyPlaceholderColor =
-                (value as? NativelyValue.ColorValue)?.argb
+                value.paintArgb(editor.context)?.toLong()?.and(0xffffffffL)
             "placeholderFontSize" -> editor.nativelyPlaceholderFontSize =
                 (value as? NativelyValue.DoubleValue)?.value
             "placeholderFontWeight" -> editor.nativelyPlaceholderFontWeight =

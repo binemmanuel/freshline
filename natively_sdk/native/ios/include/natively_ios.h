@@ -9,10 +9,15 @@ extern "C" {
 #endif
 
 /** Optional semantic native palette and selected-destination image capability. */
+/* ADR-0078: optional bounded UI-thread color snapshot; caller owns outputs. */
+int32_t natively_ios_resolve_color(uint64_t node_id, const uint8_t* record, uint32_t length, double* out_rgba, uint32_t* out_space);
+uint32_t natively_ios_color_abi_version(void);
+
 uint32_t natively_ios_native_theme_abi_version(void);
 uint32_t natively_ios_label_button_variants_abi_version(void);
 /** Optional native Liquid Glass view and grouping capability. */
 uint32_t natively_ios_glass_version(void);
+uint32_t natively_ios_glass_morph_version(void);
 uint32_t natively_ios_glass_fallback_version(void);
 
 /**

@@ -373,10 +373,7 @@ internal class NativelyListTile(context: Context) : FrameLayout(context) {
                     fun textStyle(): RowStyle.Text {
                         reader.beginArray()
                         val color = nullable {
-                            require(reader.peek() == JsonToken.NUMBER)
-                            val argb = reader.nextLong()
-                            require(argb in 0..0xffffffffL)
-                            NativelyTextStyleResolver.resolveColor(argb)
+                            NativelyColor.read(reader).toArgb()
                         }
                         val size = nullable(::dimension)
                         val weight = nullable(::integer)
@@ -397,10 +394,7 @@ internal class NativelyListTile(context: Context) : FrameLayout(context) {
                         val codePoint = integer()
                         val mirror = reader.nextBoolean()
                         val tint = if (reader.hasNext()) {
-                            require(reader.peek() == JsonToken.NUMBER)
-                            val argb = reader.nextString().toBigDecimal().longValueExact()
-                            require(argb in 0..0xffffffffL)
-                            NativelyTextStyleResolver.resolveColor(argb)
+                            NativelyColor.read(reader).toArgb()
                         } else null
                         reader.endArray()
                         val glyph = NativelyTextStyleResolver.bundledGlyph(context, selector, codePoint,

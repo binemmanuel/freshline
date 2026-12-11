@@ -56,7 +56,8 @@ data class NativelyTextRun(
     val fontWeight: Int,
     val fontStyle: Int,
     val color: Long?,
-    val fontFamily: String?
+    val fontFamily: String?,
+    val colorValue: NativelyColor? = null
 )
 
 data class NativelyAttributedText(
@@ -76,6 +77,7 @@ sealed class NativelyValue {
     data class RectValue(val x: Double, val y: Double, val width: Double, val height: Double) : NativelyValue()
     data class SizeValue(val width: Double, val height: Double) : NativelyValue()
     data class ColorValue(val argb: Long) : NativelyValue()
+    data class ExtendedColorValue(val value: NativelyColor) : NativelyValue()
     data class AttributedTextValue(val value: NativelyAttributedText) : NativelyValue()
 }
 
@@ -207,6 +209,8 @@ class NativelyWireDecoder {
         const val TAG_SIZE: Byte = 0x06
         const val TAG_COLOR: Byte = 0x07
         const val TAG_ATTRIBUTED_TEXT: Byte = 0x08
+        const val TAG_COLOR_VALUE: Byte = 0x09
+        const val TAG_ATTRIBUTED_TEXT_VALUE: Byte = 0x0A
     }
 
     fun decode(buffer: ByteBuffer): List<NativelyCommand> {
@@ -679,7 +683,10 @@ class NativelyWireDecoder {
                 NativelyValue.ColorValue(argb)
             }
 
-            TAG_ATTRIBUTED_TEXT -> {
+            TAG_COLOR_VALUE -> NativelyValue.ExtendedColorValue(readColor(buffer))
+
+            TAG_ATTRIBUTED_TEXT, TAG_ATTRIBUTED_TEXT_VALUE -> {
+
                 val text = readString(buffer)
                 if (buffer.remaining() < 2) throw NativelyWireException(NativelyWireError.TRUNCATED_BUFFER)
                 val runCount = buffer.getShort().toInt() and 0xFFFF
@@ -707,10 +714,15 @@ class NativelyWireDecoder {
                         throw NativelyWireException(NativelyWireError.INVALID_PROPERTY_TYPE)
                     }
                     val hasColor = buffer.get().toInt() and 0xFF
+                    var colorValue: NativelyColor? = null
                     val color = when (hasColor) {
                         1 -> {
                             if (buffer.remaining() < 4) throw NativelyWireException(NativelyWireError.TRUNCATED_BUFFER)
-                            buffer.getInt().toLong() and 0xFFFFFFFFL
+                            if (tag == TAG_ATTRIBUTED_TEXT_VALUE) {
+                                colorValue = readColor(buffer)
+                                null
+                            } else buffer.getInt().toLong() and 0xFFFFFFFFL
+
                         }
                         0 -> null
                         else -> throw NativelyWireException(NativelyWireError.INVALID_PROPERTY_TYPE)
@@ -737,7 +749,8 @@ class NativelyWireDecoder {
                             fontWeight = fontWeight,
                             fontStyle = fontStyle,
                             color = color,
-                            fontFamily = fontFamily
+                            fontFamily = fontFamily,
+                            colorValue = colorValue
                         )
                     )
                 }
@@ -747,6 +760,22 @@ class NativelyWireDecoder {
             else -> throw NativelyWireException(NativelyWireError.INVALID_PROPERTY_TYPE)
         }
     }
+    private fun readColor(buffer: ByteBuffer): NativelyColor {
+        if (buffer.remaining() < 4) throw NativelyWireException(NativelyWireError.TRUNCATED_BUFFER)
+        val length = buffer.int.toLong() and 0xffffffffL
+        if (length > buffer.remaining().toLong()) throw NativelyWireException(NativelyWireError.TRUNCATED_BUFFER)
+        val bytes = ByteArray(length.toInt())
+        buffer.get(bytes)
+        val encoded = try {
+            StandardCharsets.UTF_8.newDecoder()
+                .onMalformedInput(java.nio.charset.CodingErrorAction.REPORT)
+                .onUnmappableCharacter(java.nio.charset.CodingErrorAction.REPORT)
+                .decode(ByteBuffer.wrap(bytes)).toString()
+        } catch (_: Exception) { throw NativelyWireException(NativelyWireError.MALFORMED_UTF8) }
+        return try { NativelyColor.decode(encoded) }
+        catch (_: Exception) { throw NativelyWireException(NativelyWireError.INVALID_PROPERTY_TYPE) }
+    }
+
 }
 
 /** Owned decoded values; no incoming direct ByteBuffer is retained. */

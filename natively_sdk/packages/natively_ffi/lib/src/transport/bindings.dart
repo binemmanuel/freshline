@@ -10,6 +10,18 @@ typedef _AbiVersionC = Uint32 Function();
 /// Dart signature for querying the host ABI version.
 typedef NativeAbiVersionFn = int Function();
 
+/// Caller-owned ADR-0078 color snapshot buffers. No pointer is retained.
+typedef _ResolveColorC =
+    Int32 Function(
+      Uint64,
+      Pointer<Uint8>,
+      Uint32,
+      Pointer<Double>,
+      Pointer<Uint32>,
+    );
+typedef NativeResolveColorFn =
+    int Function(int, Pointer<Uint8>, int, Pointer<Double>, Pointer<Uint32>);
+
 /// Native C function signature for applying a contiguous mutation buffer.
 /// Uses fixed-width [Uint64] length parameter.
 typedef _ApplyMutationsC = Int32 Function(Pointer<Uint8> bytes, Uint64 length);
@@ -509,6 +521,16 @@ class NativelyFfiBindings {
               '${prefix}_floating_dialog_abi_version',
             )
           : null,
+      colorVersion = library.providesSymbol('${prefix}_color_abi_version')
+          ? library.lookupFunction<_AbiVersionC, NativeAbiVersionFn>(
+              '${prefix}_color_abi_version',
+            )
+          : null,
+      resolveColor = library.providesSymbol('${prefix}_resolve_color')
+          ? library.lookupFunction<_ResolveColorC, NativeResolveColorFn>(
+              '${prefix}_resolve_color',
+            )
+          : null,
       stockDialogVersion =
           library.providesSymbol('${prefix}_stock_dialog_abi_version')
           ? library.lookupFunction<_AbiVersionC, NativeAbiVersionFn>(
@@ -554,6 +576,12 @@ class NativelyFfiBindings {
       iosGlassVersion = library.providesSymbol('natively_ios_glass_version')
           ? library.lookupFunction<_AbiVersionC, NativeAbiVersionFn>(
               'natively_ios_glass_version',
+            )
+          : null,
+      iosGlassMorphVersion =
+          library.providesSymbol('natively_ios_glass_morph_version')
+          ? library.lookupFunction<_AbiVersionC, NativeAbiVersionFn>(
+              'natively_ios_glass_morph_version',
             )
           : null,
       glassFallbackVersion =
@@ -770,6 +798,7 @@ class NativelyFfiBindings {
   final NativeAbiVersionFn? textParagraphOptionsVersion;
   final NativeAbiVersionFn? decorationImageStretchVersion;
   final NativeAbiVersionFn? iosGlassVersion;
+  final NativeAbiVersionFn? iosGlassMorphVersion;
   final NativeAbiVersionFn? glassFallbackVersion;
   final NativeAbiVersionFn? passiveAppBarActionsAbiVersion;
   final NativeAbiVersionFn? appBarSubtreeAbiVersion;
@@ -798,6 +827,8 @@ class NativelyFfiBindings {
   final NativeAbiVersionFn? datePickerVersion;
   final NativeAbiVersionFn? floatingDialogVersion;
   final NativeAbiVersionFn? stockDialogVersion;
+  final NativeAbiVersionFn? colorVersion;
+  final NativeResolveColorFn? resolveColor;
   final NativeAbiVersionFn? appBarSearchResultsLifecycleVersion;
   final NativeAbiVersionFn? searchResultsReleasePublication;
   final NativeAbiVersionFn? nativeButtonTypographyAbiVersion;

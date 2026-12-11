@@ -432,7 +432,7 @@ class _UIKitGroupedViewport extends StatelessWidget {
           ? null
           : usesBands
           ? const NativeValue.bool(false)
-          : NativeValue.color(background.value),
+          : NativeValue.fromColor(background),
       contentPadding: usesBands
           ? authored.copyWith(bottom: authored.bottom + supplement)
           : null,
@@ -479,7 +479,7 @@ class _UIKitGroupedCanvas extends NativeControl {
   Map<String, NativeValue> get properties => {
     'groupedListCanvas': background == null
         ? const NativeValue.bool(true)
-        : NativeValue.color(background!.value),
+        : NativeValue.fromColor(background!),
   };
 }
 

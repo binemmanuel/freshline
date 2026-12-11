@@ -5,6 +5,7 @@ import 'package:freshline/src/utils/theme.dart';
 import 'package:freshline/src/utils/icons.dart';
 import 'package:natively/natively.dart';
 
+
 import '../widgets/widgets.dart';
 
 class AccountTab extends StatelessWidget {
@@ -45,6 +46,10 @@ class AccountTab extends StatelessWidget {
           fill: palette.mint,
           'Sign out',
         ),
+
+        const SizedBox(height: 80),
+
+        const MorphLiquidGlass(),
       ],
     );
   }

@@ -320,6 +320,18 @@ final class NativelyScrollAnimator {
 }
 
 public class NativelyScrollView: UIScrollView, UIScrollViewDelegate {
+    var paintEnvironmentChanged: (() -> Void)?
+
+    public override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        paintEnvironmentChanged?()
+    }
+
+    public override func tintColorDidChange() {
+        super.tintColorDidChange()
+        paintEnvironmentChanged?()
+    }
+
     public let contentContainer = UIView()
     // Native viewport changes can conceal a mounted MenuAnchor without Dart input.
     var viewportChanged: (() -> Void)?

@@ -6,6 +6,7 @@ import 'package:natively_layout/natively_layout.dart';
 import 'package:natively_native_model/natively_native_model.dart';
 
 import 'button_style.dart';
+import 'color_resolution.dart';
 import 'directionality.dart';
 import 'icon.dart';
 import 'icon_button_theme.dart';
@@ -383,8 +384,8 @@ List<Object?> _describeListTile(
     actionable: action != null,
     supportsColor: supportsIconColor,
   );
-  final titleStyle = _styleFields(title?.style);
-  final subtitleStyle = _styleFields(subtitle?.style);
+  final titleStyle = _styleFields(title?.style, context);
+  final subtitleStyle = _styleFields(subtitle?.style, context);
   final padding = _rowDimension(row.minVerticalPadding, 'minVerticalPadding');
   final height = _rowDimension(row.minTileHeight, 'minTileHeight');
   final headline =
@@ -433,7 +434,7 @@ double? _rowDimension(double? value, String name) {
   return value;
 }
 
-List<Object?>? _styleFields(TextStyle? style) {
+List<Object?>? _styleFields(TextStyle? style, BuildContext context) {
   if (style == null) return null;
   if (style.overflow != null) {
     throw UnsupportedError(
@@ -448,7 +449,9 @@ List<Object?>? _styleFields(TextStyle? style) {
     throw ArgumentError('Invalid ListTile font size or family.');
   }
   final fields = [
-    style.color?.value,
+    style.color == null
+        ? null
+        : projectColorForHost(style.color!, context).toColorRecord(),
     size,
     style.fontWeight?.value,
     style.fontStyle == null ? null : style.fontStyle == FontStyle.italic,
@@ -485,7 +488,11 @@ List<Object>? _iconSlot(
       ? plainIconThemeColor(context)
       : null;
   if (resource.symbol case final name?) {
-    return [1, name, if (tint != null) tint.value];
+    return [
+      1,
+      name,
+      if (tint != null) projectColorForHost(tint, context).toColorRecord(),
+    ];
   }
   final glyph = resource.glyph!;
   return [
@@ -493,7 +500,7 @@ List<Object>? _iconSlot(
     glyph.selector(FontWeight.normal),
     glyph.codePoint,
     child.mirrored(context),
-    if (tint != null) tint.value,
+    if (tint != null) projectColorForHost(tint, context).toColorRecord(),
   ];
 }
 

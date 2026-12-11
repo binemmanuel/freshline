@@ -814,7 +814,7 @@ class LazyScrollView extends NativeControl {
         'scrollPageSnapping': NativeValue.bool(snaps),
       if (grouped) 'groupedSectionList': const NativeValue.bool(true),
       if (groupedBackground case final color?)
-        'backgroundColor': NativeValue.color(color.value),
+        'backgroundColor': NativeValue.fromColor(color),
       'keepsEndVisible': NativeValue.bool(keepsEndVisible),
       if (context != null &&
           NativelyPrimaryScrollScope.contentScrollOf(context))

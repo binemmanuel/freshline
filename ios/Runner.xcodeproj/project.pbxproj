@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0078C0100000000000000001 /* NativelyColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0078C0100000000000000002 /* NativelyColor.swift */; };
 		0053A539AD2CE5E56D98A6C7 /* NativelyTabShellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0053A533CC647AC26F444E3D /* NativelyTabShellView.swift */; };
 		0054A5400000000000000001 /* NativelyThemePalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0054A5400000000000000002 /* NativelyThemePalette.swift */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
@@ -63,6 +64,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0078C0100000000000000002 /* NativelyColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NativelyColor.swift; path = ../natively_sdk/native/ios/Sources/NativelyIos/NativelyColor.swift; sourceTree = SOURCE_ROOT; };
 		0053A533CC647AC26F444E3D /* NativelyTabShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NativelyTabShellView.swift; path = ../natively_sdk/native/ios/Sources/NativelyIos/NativelyTabShellView.swift; sourceTree = SOURCE_ROOT; };
 		0054A5400000000000000002 /* NativelyThemePalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NativelyThemePalette.swift; path = ../natively_sdk/native/ios/Sources/NativelyIos/NativelyThemePalette.swift; sourceTree = SOURCE_ROOT; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
@@ -169,6 +171,7 @@
 				F40000000000000000000015 /* NativelyPageNavigation.swift */,
 				F40000000000000000000016 /* NativelyIngressStore.swift */,
 				A83BD715CC904E0AB420F002 /* NativelyAppBarSearch.swift */,
+				0078C0100000000000000002 /* NativelyColor.swift */,
 				F40000000000000000000011 /* NativelyWire.swift */,
 				6CD958AF3A10F9439A9C9738 /* NativelySheetOptions.swift */,
 				F40000000000000000000010 /* NativelyIosHost.swift */,
@@ -350,6 +353,7 @@
 				F40000000000000000000005 /* NativelyPageNavigation.swift in Sources */,
 				F40000000000000000000006 /* NativelyIngressStore.swift in Sources */,
 				A83BD715CC904E0AB420F001 /* NativelyAppBarSearch.swift in Sources */,
+				0078C0100000000000000001 /* NativelyColor.swift in Sources */,
 				F40000000000000000000001 /* NativelyWire.swift in Sources */,
 				86CD1D221B739B42EEDDA93D /* NativelySheetOptions.swift in Sources */,
 				F40000000000000000000000 /* NativelyIosHost.swift in Sources */,

@@ -38,6 +38,7 @@ export 'src/button_style.dart';
 export 'src/center.dart';
 export 'src/circular_progress_indicator.dart';
 export 'src/clip_widgets.dart' hide ClipPath;
+export 'src/color_resolution.dart' show resolveColor;
 export 'src/constrained_box.dart';
 export 'src/container.dart';
 export 'src/curves.dart';
