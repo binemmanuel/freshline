@@ -17,6 +17,8 @@ class SigninPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: palette.mint,
       appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        
         actions: [
           IconButton.filledTonal(
             onPressed: Navigator.of(context).pop,

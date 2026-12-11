@@ -15,6 +15,8 @@ class GoogleSigninPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.transparent,
+
         actions: [
           IconButton.filledTonal(
             onPressed: Navigator.of(context).pop,
