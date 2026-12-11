@@ -1,0 +1,32 @@
+name: natively_widgets
+description: Adaptive and convenience widgets for Natively.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.12.0
+
+
+dependencies:
+  characters: ^1.4.1
+  material_color_utilities: 0.13.0
+  natively_foundation:
+  natively_framework:
+  natively_layout:
+  natively_native_model:
+
+dev_dependencies:
+  natively_engine:
+  test:
+
+natively:
+  fonts:
+    - family: MaterialIcons
+      fonts:
+        - asset: assets/MaterialIcons-Regular.otf
+
+  assets:
+    - assets/MaterialIcons_LICENSE.txt
+    - assets/MaterialIcons_NOTICE.md
+    - assets/NOTICE.md
+    - assets/FLUTTER_LICENSE

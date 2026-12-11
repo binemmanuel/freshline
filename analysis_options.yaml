@@ -1,0 +1,17 @@
+analyzer:
+    exclude:
+        - natively_sdk/**/hot_restart_real.dart
+
+    language:
+        strict-casts: true
+        strict-raw-types: true
+
+linter:
+    rules:
+        - avoid_print
+        - prefer_final_locals
+        - unnecessary_lambdas
+        - prefer_const_constructors
+
+formatter:
+    trailing_commas: preserve

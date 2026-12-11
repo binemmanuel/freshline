@@ -1,0 +1,396 @@
+{
+  "sourceRevision": "006b0eb094311985a4c5aa4fdc9d1b8aef1575d8",
+  "kind": "local-source-snapshot",
+  "note": "Includes the local working tree; not a published release.",
+  "snapshotSha256": "3318237943f9d547f43b4e28d2b4950e85f327f78d286f2ed298b6da51d46917",
+  "overlays": [
+    {
+      "name": "guarded detached ordinary removal",
+      "patchSha256": "ec5426a124216c89ede18ae02bbe0f72acd474bddfe171fe57ce2d3bf15219f7"
+    },
+    {
+      "name": "builderless NativeRoute",
+      "patchSha256": "84b465a648e67608d1d67fbcdd70de0544ff77454954372cd577320662a2ec3a"
+    },
+    {
+      "name": "LayoutBuilder tab-bar scroll underlap",
+      "patchSha256": "decf06538a8d3ce51c6b038d615fe549328043d684a9b1ebf111b1c13e096a46"
+    },
+    {
+      "name": "responsive sibling slot replacement",
+      "patchSha256": "7bb40d5ee5c95c9b345629dc0b542a68a4a309a3076038dee4a825eedd8cc0f3"
+    },
+    {
+      "name": "root Scaffold sheet surface inheritance",
+      "sourceRevision": "006b0eb094311985a4c5aa4fdc9d1b8aef1575d8",
+      "files": {
+        "packages/natively_widgets/lib/src/scaffold.dart": {
+          "beforeSha256": "12c7d954edede0ce51bea070d47bfda5872cd9e7dc53b1acfdeac3209870cea5",
+          "sourceSha256": "2861b2b810d4616b7926fc4818b1b9864ac0957216e68703e5059f339a03d5dc"
+        },
+        "packages/natively_widgets/lib/src/presentation_root.dart": {
+          "beforeSha256": "e99507f075908c23abb3b4b351c54a1e7b6222323272b8b845a764bd85e74063",
+          "sourceSha256": "a4b2de05d6bd5ec32525130fbc6671cbed224885123536950c7cd69154072f98"
+        },
+        "native/ios/Sources/NativelyIos/NativelyIosHost.swift": {
+          "beforeSha256": "651fe4a3ae2732576e20424f319c00ad76db729276a33fb643193f8d3071b042",
+          "sourceSha256": "4a0c634ac0e8e0aa76174ac71d779c80fb1723b340e05ff126f0b76849a32e1f"
+        },
+        "native/ios/Sources/NativelyIos/NativelyPageNavigation.swift": {
+          "beforeSha256": "1f754c96d1fe2b862825a67248e485e207ef500b1649003a5c23ae6b3aa44d63",
+          "sourceSha256": "3b6d5cdcc421e45642dc648a03e56472326ecc1841473a96cfbc323691a802bc"
+        }
+      }
+    },
+    {
+      "name": "Android Material sheet surface compatibility",
+      "files": {
+        "packages/natively_widgets/lib/src/presentation_root.dart": {
+          "beforeSha256": "a4b2de05d6bd5ec32525130fbc6671cbed224885123536950c7cd69154072f98",
+          "sourceSha256": "04cc38f09287c6774fb3bbce49e90f0275b72c7c851b33879f637347249fc57d"
+        }
+      },
+      "note": "UIKit backing inheritance preserves the existing Android Scaffold decoration consumed by Material."
+    },
+    {
+      "name": "Retained Android showDialog Material day/night surface",
+      "sourceRevision": "006b0eb094311985a4c5aa4fdc9d1b8aef1575d8",
+      "parentSnapshotSha256": "5286f7fc4b2d65d81e99390578784de321a88d6f5015a8922e5cbd08592ac03a",
+      "files": {
+        "native/android/src/main/kotlin/com/natively/android/NativelySheetFragment.kt": {
+          "beforeSha256": "d4c965a12cd0b96c9200ab800a3fc4c107284bebc9b81766ea4f11513f75ca21",
+          "sourceSha256": "27e8db157dbf4d8b3529bb046350619a9f5b25d451f4c6f7ef89b3c7a029456f"
+        },
+        "packages/natively_widgets/lib/src/navigation/dialog.dart": {
+          "beforeSha256": "e118fc918fb391cc7ffba331e7a3567306d6f611569f1e5955a61c583d2a7e91",
+          "sourceSha256": "698a7d09fa32b89a2ed5f89691576ca37e333d3711e37eb1024f9e693e59a449"
+        }
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "androidRuntime": "Existing Pixel 9 Pro emulator, API 36",
+        "behavior": "Native light and dark launch; round-trip live theme; retained editor and typed result; locked and unlocked dismissal",
+        "platformBuilds": "FreshLine iOS Simulator debug and Android debug from an isolated copy of the standalone project and this SDK overlay"
+      }
+    },
+    {
+      "name": "Retained Android showDialog MaterialAlertDialogBuilder",
+      "sourceRevision": "006b0eb094311985a4c5aa4fdc9d1b8aef1575d8",
+      "parentSnapshotSha256": "71bbf73c723262b11c1f7cf422cb692d744abf9d8716b89c0e5f1e0e72f73113",
+      "files": {
+        "native/android/src/main/kotlin/com/natively/android/NativelySheetFragment.kt": {
+          "beforeSha256": "27e8db157dbf4d8b3529bb046350619a9f5b25d451f4c6f7ef89b3c7a029456f",
+          "sourceSha256": "eb2f3a5c979b431b4cb52e39859c74eb7031e5abaeececc2caedc53cb54b7e22"
+        }
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "dartPackageTests": 3017,
+        "androidRuntime": "Existing Pixel 9 Pro emulator, API 36",
+        "androidBehavior": "Cold light and dark; live light-dark-light with default and app alert overlay; retained editor and IME; typed pop; native cancellation and lock",
+        "androidHostTests": "13 passing on Robolectric, including stock surface comparison and reattach on SDK 24 and 34, host reset, and Material sheet regression",
+        "freshlineBuilds": "Android debug APK and iOS simulator debug app from an isolated copy with the identical vendored source manifest",
+        "scope": "Android retained-content host only. Stock UIAlertController and Material alert actions are outside this overlay."
+      }
+    },
+    {
+      "name": "Platform stock AlertDialog and retained builder selection",
+      "sourceRevision": "006b0eb094311985a4c5aa4fdc9d1b8aef1575d8",
+      "parentSnapshotSha256": "12626021bcbe602b9e82184d34f307aa43d6618984709c901b1f53009ab12a2f",
+      "files": {
+        "native/android/include/natively_android.h": {
+          "beforeSha256": "9ee061daf32d0ca67f35c3ff81b5af311f19616d7414ee9dbf152e62dd16d345",
+          "sourceSha256": "ba5b0409493ad545ab7330594169760cf84499c20668316a6bab53c7a4bd5b52"
+        },
+        "native/android/src/main/cpp/natively_android_jni.cpp": {
+          "beforeSha256": "c747c621349796bbe2691bf07056e56a083235a41d76135c9e0dbe4d6ccb74e8",
+          "sourceSha256": "6d039d8a8e59ca7f90fb0569f572a9ef65a45991abf9c3e60fe24ec6526ba172",
+          "vendorSha256": "88e314e7f77a75051cfda8c5b21640d997ecd13863b3983ffb6cc0b51ee6b5e2",
+          "note": "Kept the generated FreshLine JNI names and copied only the added stock capability export."
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyNavigationTransaction.kt": {
+          "beforeSha256": "1ef6f5eece67a9eeff0393d3403eb382df3e138ca80fefa7097f6ef846e002e6",
+          "sourceSha256": "d1fc15586a8c5931d3e42c6b5287f5e3c8619540c9d0165f20a8ac6df1143908"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyPageNavigation.kt": {
+          "beforeSha256": "85452a49ae4ca25078ee5f9888f1a6bf9f9e742132cb27bcb6146c0d756c8e3d",
+          "sourceSha256": "f30f083c2990cb86e13544caed4ae1e3d02cee7ee7f90ec94ccc20d87ac06dbb"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyPickerDialog.kt": {
+          "beforeSha256": "7ef6f5fbee6efdf46550d47e05e03e9f29bc352395b7e7ba0c4a31a4a8137538",
+          "sourceSha256": "13864a73d512c6446190cbb493dd099139bef5414763ba97a0d2bc33eee168fd"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelySheetFragment.kt": {
+          "beforeSha256": "eb2f3a5c979b431b4cb52e39859c74eb7031e5abaeececc2caedc53cb54b7e22",
+          "sourceSha256": "7d27a0ea20f370a302b9c7948a3c50d50f299c048cbee5c6e2e1f87b62f9b6de"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelySheetOptions.kt": {
+          "beforeSha256": "ddbf90a5ddea5013346965249ef27d12362db39c4b816c710f6f798f6e20a8de",
+          "sourceSha256": "2b893857c72dd06de7f55977a0bd92723183d720acb1a35e9e8d065d62b49de9"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyWireDecoder.kt": {
+          "beforeSha256": "a7d66f1e41c8c4f43f3411f874acdfe1b25ef1b58f405421e39ec111ff1f7024",
+          "sourceSha256": "7680a62851cf4293ca8527eb1a282002e1ca7e69d263ce6a393ff6d4dcd8652a"
+        },
+        "native/ios/Sources/NativelyIos/NativelyIosHost.swift": {
+          "beforeSha256": "4a0c634ac0e8e0aa76174ac71d779c80fb1723b340e05ff126f0b76849a32e1f",
+          "sourceSha256": "fd832296041e66e0fa06444127e7c1c5cf52eeef320cd36033921e66751e0219"
+        },
+        "native/ios/Sources/NativelyIos/NativelyNavigationTransaction.swift": {
+          "beforeSha256": "d01977fe64837df79b53c5cfb1b548b3d7766b89184ce2d2f23423d95d0199f1",
+          "sourceSha256": "e9fdadac1d2009dcae9c30760479a8e7902e30cc6d98d1e097e25ee26decf944"
+        },
+        "native/ios/Sources/NativelyIos/NativelyPageNavigation.swift": {
+          "beforeSha256": "3b6d5cdcc421e45642dc648a03e56472326ecc1841473a96cfbc323691a802bc",
+          "sourceSha256": "cfdc13414c5e4b8e75c407c2603eefe7d034c36f32e14393d7a6de7dc418ba6c"
+        },
+        "native/ios/Sources/NativelyIos/NativelySheetOptions.swift": {
+          "beforeSha256": "06fa5885d34245102e7e5b72a5b976da9a9af44216b655a78f46b3b39f8fa575",
+          "sourceSha256": "4efa3cfafa26bd1459e366318a856f0ee3a3db2640ffb16e6b145c03c060db0b"
+        },
+        "native/ios/Sources/NativelyIos/NativelyWire.swift": {
+          "beforeSha256": "103bfdf3feee8f4307cff36e100b5f7bed8fcf1e2c0b26b7686e8e706a622e94",
+          "sourceSha256": "5acee69b1d457177802639791ba5893d3298ed3fa8a471ed8360be64468ca063"
+        },
+        "native/ios/include/natively_ios.h": {
+          "beforeSha256": "4f79b2c92615025c5aefd72e4eb704982b1d0c6c86032837feb2d432c0d5f1e2",
+          "sourceSha256": "3b7f72b00f586c311e4fe9e17b36b8a625a5add1b8a5e64d0f31b83e8e0cbff5"
+        },
+        "packages/natively/lib/natively.dart": {
+          "beforeSha256": "8f0a716f8284c30c4c0c2de24b9159d1ef80e7ce40f5b127067b63fba1fae96b",
+          "sourceSha256": "09c0d5f07ac24abf7c5bebb70e34000e665f36bef4538644ef6fde4bcf337e66"
+        },
+        "packages/natively/lib/src/bootstrap.dart": {
+          "beforeSha256": "f0e9dc39c81697f6a0b06a5cd3dbfa0baaf987b56c5c1ad60700edf2e38d3484",
+          "sourceSha256": "8e6006c895c113de6f65cd0defd5af2a71eb6d39c167ba592a6471dde6098720"
+        },
+        "packages/natively_ffi/lib/src/transport/bindings.dart": {
+          "beforeSha256": "9bd5510e4b3456f9e5ba62f95bbc6ca11284e21c5106f9cb0dd6e1aa3f025023",
+          "sourceSha256": "8adbd7d62d1238c73161f5ef3f9a69af5f58691a0a6548bdf20b85e4a5f7578a"
+        },
+        "packages/natively_ffi/lib/src/wire/navigation_wire.dart": {
+          "beforeSha256": "0bbdff90656b46578c574d1bde601b3ca0cb57d05303aa8dffa94e1d5b3f91b7",
+          "sourceSha256": "7bb0e415271fa068ce20c5c96399ca9bc231d4ece1d85d711aa11a34fcc13346"
+        },
+        "packages/natively_native_model/lib/src/navigation.dart": {
+          "beforeSha256": "21024e775a1ae7279fe60607c447aeda38b79b02b6f8a4b59d3dad6c6d5740cd",
+          "sourceSha256": "1241e9ffb3d18f7aff63fd7631a5aad9e7e129ecc6f3d89e5a19645dc6e3d1c5"
+        },
+        "packages/natively_widgets/lib/src/native_control.dart": {
+          "beforeSha256": "74a35f781e825884a3bc957fcc055f09c476920562ed2dfadf957d447f69be0d",
+          "sourceSha256": "d0c22a5ffe5312e6adcddf2bc60eabf1c4bf84134ce5025fe83434155b8961a3"
+        },
+        "packages/natively_widgets/lib/src/navigation/activity.dart": {
+          "beforeSha256": "1cca65a84453c85a733cf92ab78ea6c3b153a7b9d1f84d355d635936c538085d",
+          "sourceSha256": "197ce7fee034a822b7320cdae87a1577ec7c307e73c1145e4f16116a678d2207"
+        },
+        "packages/natively_widgets/lib/src/navigation/dialog.dart": {
+          "beforeSha256": "698a7d09fa32b89a2ed5f89691576ca37e333d3711e37eb1024f9e693e59a449",
+          "sourceSha256": "6922c931a005847700a1c99214d31ee018504e38911e1e9774d42f8a0cf85975"
+        },
+        "packages/natively_widgets/lib/src/navigation/mounted_host.dart": {
+          "beforeSha256": "0b6ffa8d3563b58d1fe4edc81e2b4e74eaccf784b5c634dfca958cd56607393c",
+          "sourceSha256": "40810318f675e71f3d449c4df8d451e05eecc98189d8fe05d0b1b29e3ab06d0e"
+        },
+        "packages/natively_widgets/lib/src/navigation/navigator.dart": {
+          "beforeSha256": "adf76cc30841529d4ef437180031c98c63c30e71d165e131addced9e03616781",
+          "sourceSha256": "21a2f1c4a29768da455c1ab6b2498ca69d0fe061ba1994fc39a061b8291badb2"
+        },
+        "packages/natively_widgets/lib/src/navigation/transaction.dart": {
+          "beforeSha256": "14d9d96292d13e8fbace3f07f4a0de2a505b3351e57879c4018fdc1abe142f19",
+          "sourceSha256": "0cfe1724eb5693d4eb7a4475c54313606e4e5b5738068e51a69fb1dd646b329f"
+        },
+        "packages/natively_widgets/lib/src/navigation/transaction_commit.dart": {
+          "beforeSha256": "363ce11592828adf71978a2f689f747f61526aa098eab4fa7683d45baf5e4d3e",
+          "sourceSha256": "775c9c6063326d0e7ac3794e4a1f7ec22110a1492d35f2ab0af3126730fdf736"
+        },
+        "packages/natively_widgets/lib/src/presentation_root.dart": {
+          "beforeSha256": "04cc38f09287c6774fb3bbce49e90f0275b72c7c851b33879f637347249fc57d",
+          "sourceSha256": "e64e33c00162b75af2f163d877e86904bef1cd21a2ffebfc556cc20aa018e9b8"
+        }
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "flutter": "3.47.2 / Dart 3.13.2",
+        "dartPackageTests": 3019,
+        "iosRuntime": "Existing iPhone 18 Pro Max iOS 27.0. Public stock and retained Dart entries in light/dark, live stock appearance, action/cancel/explicit pop/repeat, independent pending results, and a host with the optional stock capability symbol omitted.",
+        "androidRuntime": "Existing Pixel 9 Pro API 36. Public Material 1.14.0 stock and custom-content dialogs, cold and live theme, native callbacks and cancellation, retained editor, pending isolation, and native reference matches for resolved Expressive resources with and without a disposable app overlay.",
+        "androidHostTests": "11 passing retained Material sheet and floating-window Robolectric regression checks, API 24 and 34",
+        "freshlineBuilds": "Android debug APK and iOS simulator debug app with the identical SDK manifest and authored source snapshots. Both preserve com.example.freshline.",
+        "scope": "Only SDK sources and this provenance. Retained sheet inheritance and app-specific generated JNI names are preserved."
+      }
+    },
+    {
+      "name": "Optional native alert actions and public dialog documentation",
+      "sourceRevision": "006b0eb094311985a4c5aa4fdc9d1b8aef1575d8",
+      "parentSnapshotSha256": "a4b0dfa64947cf9a4cfca674566c74089aeeab5d3dd6863a2600a1eb8ff0ed1f",
+      "files": {
+        "packages/natively_widgets/lib/src/navigation/dialog.dart": {
+          "beforeSha256": "6922c931a005847700a1c99214d31ee018504e38911e1e9774d42f8a0cf85975",
+          "sourceSha256": "e6860fc6ae4d9429eaef92c6b7b7a23419125e5b15161e695073ab366f48187e"
+        },
+        "packages/natively_ffi/lib/src/wire/navigation_wire.dart": {
+          "beforeSha256": "7bb0e415271fa068ce20c5c96399ca9bc231d4ece1d85d711aa11a34fcc13346",
+          "sourceSha256": "dbd9c616fabb7fba05c26e829a69e6e2aabdcf22b3d670a3320b9b00285698aa"
+        },
+        "native/ios/Sources/NativelyIos/NativelySheetOptions.swift": {
+          "beforeSha256": "4efa3cfafa26bd1459e366318a856f0ee3a3db2640ffb16e6b145c03c060db0b",
+          "sourceSha256": "1427ba749f050ffc4e4d601ed70c1f2a78077bb6924ad1bce95cbbdbfa38e76f"
+        },
+        "native/ios/Sources/NativelyIos/NativelyIosHost.swift": {
+          "beforeSha256": "fd832296041e66e0fa06444127e7c1c5cf52eeef320cd36033921e66751e0219",
+          "sourceSha256": "96e0430486055f0ded495fde4eb433235d63a149779659ef2d1dd764a28c60f4"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelySheetOptions.kt": {
+          "beforeSha256": "2b893857c72dd06de7f55977a0bd92723183d720acb1a35e9e8d065d62b49de9",
+          "sourceSha256": "f4e5321e043c285ddfa31eefb3029968863e2da8c4dab0107df9b888cdfd5474"
+        },
+        "native/android/src/main/cpp/natively_android_jni.cpp": {
+          "beforeSha256": "88e314e7f77a75051cfda8c5b21640d997ecd13863b3983ffb6cc0b51ee6b5e2",
+          "sourceSha256": "a4a639e5600ea547b90019a54ddf568e7465656acfea9d29a8e56a982880c581",
+          "vendorSha256": "7ba3b436e9d927de7dd9fe0ab5f13539c37779306dff14768e68674c9813ffae",
+          "note": "Preserves FreshLine-generated JNI names. Only the optional stock-dialog capability value changes."
+        },
+        "packages/natively/README.md": {
+          "beforeSha256": null,
+          "sourceSha256": "ee14c8c28e35603731edf188ffbe543a74c00cd9af48e201fa5d19c8d3302795"
+        },
+        "packages/natively/doc/native_dialogs.md": {
+          "beforeSha256": null,
+          "sourceSha256": "e9481741e8ea012152be1178e52ecf33bfb756fef909915693ee69cb876b8d67"
+        },
+        "packages/natively/example/native_alert_dialog.dart": {
+          "beforeSha256": null,
+          "sourceSha256": "4b5ea961fab7226befd4576d6a3f9c57b26c27d9d4ebdb799ad09027831ed44a"
+        }
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "flutter": "3.47.2 / Dart 3.13.2",
+        "dartPackageTests": 3021,
+        "iosRuntime": "Existing iPhone 18 Pro Max iOS 27. Three tests per appearance. Independent zero-button UIKit reference, public typed explicit close with no buttons, and unchanged existing action result.",
+        "androidRuntime": "Existing visible Pixel 10 Pro API 37. Two tests per appearance cover independent Material reference, zero buttons, native Back and outside cancellation, explicit typed pop, and configured action result. Actual paired stock ABI 1 host rejects empty actions before presentation and continues to run declared actions (one test).",
+        "hostTests": "Four Android Robolectric cases across API 24 and 34, plus four isolated Swift descriptor tests. The complete SwiftPM host suite currently fails to compile at an unrelated ambiguous CAShapeLayer reference.",
+        "docs": "Example passed pinned Dart analysis and package Dartdoc generated with zero warnings or errors.",
+        "freshlineBuilds": "Matching SDK manifest in isolated FreshLine source copies built successfully with natively build ios --debug --simulator and natively build apk --debug. Both identify com.example.freshline.",
+        "scope": "Only vendored SDK files and provenance. Authored Dart and native application files are unchanged. Ordinary iPhone retained-content dialog correction remains under review."
+      }
+    },
+    {
+      "name": "Stock AlertDialog uses the caller's theme",
+      "sourceRevision": "006b0eb094311985a4c5aa4fdc9d1b8aef1575d8",
+      "parentSnapshotSha256": "6913b866ad35aee03b817d74b3dcdf3e7c68c749b099ec3feb296f985181430f",
+      "files": {
+        "packages/natively_widgets/lib/src/navigation/navigator.dart": {
+          "beforeSha256": "21a2f1c4a29768da455c1ab6b2498ca69d0fe061ba1994fc39a061b8291badb2",
+          "sourceSha256": "5e6370ef5941e1fde08cd38072a4d02a34929a2b2ab86e46ad61295ee351f92b"
+        },
+        "packages/natively_widgets/lib/src/navigation/dialog.dart": {
+          "beforeSha256": "e6860fc6ae4d9429eaef92c6b7b7a23419125e5b15161e695073ab366f48187e",
+          "sourceSha256": "5b133e7ad8348dbdbde88372813c714e55e6216638307b43395d7fbf8b690bc6"
+        },
+        "packages/natively_widgets/lib/src/presentation_root.dart": {
+          "beforeSha256": "e64e33c00162b75af2f163d877e86904bef1cd21a2ffebfc556cc20aa018e9b8",
+          "sourceSha256": "09b38df9ded80025a5ed327fa4503768d63549a2106002b8e0276ba715302559"
+        },
+        "native/ios/Sources/NativelyIos/NativelyIosHost.swift": {
+          "beforeSha256": "96e0430486055f0ded495fde4eb433235d63a149779659ef2d1dd764a28c60f4",
+          "sourceSha256": "537f521f985cda3014bc29ae8ba2210187cadecc120f46be4727eead41e7fba1"
+        },
+        "native/ios/Sources/NativelyIos/NativelyIosHost+Validation.swift": {
+          "beforeSha256": "38e70d12bb3fbe60c1feac0bf56444f8e85f01c5915318525966c2b1ae65209f",
+          "sourceSha256": "242f305f4b09746bc294e8b8084fb77aebbf8f64fa0730e7e19f2981334c0918"
+        },
+        "native/ios/Sources/NativelyIos/NativelyPageNavigation.swift": {
+          "beforeSha256": "cfdc13414c5e4b8e75c407c2603eefe7d034c36f32e14393d7a6de7dc418ba6c",
+          "sourceSha256": "ef5e0d6ad4d31698c0e859ae2551d76fc1aa55547bfda7b39849f3c314a6e597"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyViewGroup.kt": {
+          "beforeSha256": "366b855526aa0d054ee03e66fbe587a9ac5ad84e748aa868df09e72a0d86bb22",
+          "sourceSha256": "816a7d7841741c57da343561c6141e8fee451260d2c8e15e51defa50a99e185c"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyAndroidHost.kt": {
+          "beforeSha256": "517deeae2cf9a5818d9e93779aec8d626a4d3854671828f8dc297985852bbe6e",
+          "sourceSha256": "ebcd838ded253f40596caff48df510d7fa4ef28cc021a77f38ffe9e2e6cb88ce"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyPageNavigation.kt": {
+          "beforeSha256": "f30f083c2990cb86e13544caed4ae1e3d02cee7ee7f90ec94ccc20d87ac06dbb",
+          "sourceSha256": "277b9f0393788d0e671255dbe04ebcfe5c6dc16b59cb480be6c352411d6482bd"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelyPickerDialog.kt": {
+          "beforeSha256": "13864a73d512c6446190cbb493dd099139bef5414763ba97a0d2bc33eee168fd",
+          "sourceSha256": "942455f8c1605a4535eaa10aef30ca9cf5e5610d1cb00fcc3499063aa2729652"
+        },
+        "native/android/src/main/kotlin/com/natively/android/NativelySheetFragment.kt": {
+          "beforeSha256": "7d27a0ea20f370a302b9c7948a3c50d50f299c048cbee5c6e2e1f87b62f9b6de",
+          "sourceSha256": "a5c8b9b003ce2508eeb3ae1632bd0e634fc8bb97b0cf13bb1e7a89ee33059c42"
+        },
+        "native/android/src/main/cpp/natively_android_jni.cpp": {
+          "beforeSha256": "7ba3b436e9d927de7dd9fe0ab5f13539c37779306dff14768e68674c9813ffae",
+          "sourceSha256": "a407dc3ee9c2b33a19100dc01d54fb156b406c1a0ad26976debb71175a142150",
+          "vendorSha256": "3fcd1a5c862d21d1aebcd6231876247a0d7c49f0a05c62a75b32d21d99932bc7",
+          "note": "Only increments the optional stock-dialog capability. FreshLine-generated JNI names are preserved."
+        },
+        "packages/natively/doc/native_dialogs.md": {
+          "beforeSha256": "e9481741e8ea012152be1178e52ecf33bfb756fef909915693ee69cb876b8d67",
+          "sourceSha256": "2469740cd72df0498b72a213c6ceef70bbb89f883be5184e50036cfd620fe9e0"
+        }
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "flutter": "3.47.2 / Dart 3.13.2",
+        "dartPackageTests": 3024,
+        "androidRuntime": "Visible Pixel 10 Pro API 37, light and dark. Public custom color scheme compared to independently themed Material 1.14.0 buttons and dialog. Native Expressive layout retained. Nearest local capture, mounted root updates and reset, explicit native component overrides, native ripple and disabled states, stable dialog/action identity, and typed result verified.",
+        "iosRuntime": "iPhone 18 Pro Max iOS 27. Public caller-scheme brightness, nearest local theme, same mounted stock alert and action result. Independent stock test confirmed the controller appearance override and the lack of stock-action tint with a root UIView tint.",
+        "hostTests": "Six Robolectric checks across Android API 24/34. Dart materialization verifies nativeTheme before PREPARE, updating and clearing the same root, nearer captured Theme, and property omission on stock capability 2.",
+        "freshlineBuilds": "Isolated copies of the unchanged authored app built iOS simulator and debug Android APK with the identical SDK manifest and existing com.example.freshline identities.",
+        "scope": "Only vendored SDK sources/documentation and this provenance. Same descriptor and native dismissal, with an optional stock host capability bump. Ordinary retained iPhone presentation is separate and still under review."
+      }
+    },
+    {
+      "name": "UIKit glass child removal during hot reload",
+      "sourceRevision": "006b0eb094311985a4c5aa4fdc9d1b8aef1575d8",
+      "parentSnapshotSha256": "3390032b1f580d0cfaeae2588891520b23c2c2750f8a8436a38caf8d9311ebeb",
+      "files": {
+        "native/ios/Sources/NativelyIos/NativelyIosHost.swift": {
+          "beforeSha256": "537f521f985cda3014bc29ae8ba2210187cadecc120f46be4727eead41e7fba1",
+          "sourceSha256": "f4b834a87acaef6fb60ec68b57598d6e72e0771a6a2de796ed31c19b5671fea1"
+        }
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "runtime": "A disposable app reproduced NativelyHostException(-25) on real Dart hot reload on iPhone 18 Pro Max, iOS 27. The same app using the patched host successfully removed, reinserted, and removed the child again. The remaining child and glass remained visible.",
+        "dartTests": "Five pinned Dart 3.13.2 hot-reload tests passed. UIKit regression verifies OPEN, STAGE, PUBLISH, stable sibling/glass view identity and rejection of a foreign child.",
+        "freshlineBuild": "Debug iOS simulator build from the exact updated SDK manifest in an isolated copy of the authored app. Bundle identifier com.example.freshline.",
+        "scope": "One vendored UIKit host source file. Authored application code and assets are unchanged."
+      },
+      "previousRecordedSnapshotSha256": "b0c8db5b306a01cf7becac2d444387999e6d018d4d36b5af64910e5f1ed6eca2",
+      "preservedExistingChanges": {
+        "packages/natively_widgets/lib/src/navigation/dialog.dart": {
+          "beforeSha256": "5b133e7ad8348dbdbde88372813c714e55e6216638307b43395d7fbf8b690bc6",
+          "preservedSha256": "561f28ff47a68b45b0a5b5d3882a7fd819d1113d4655af302eb1d1f3a598548c",
+          "note": "An existing annotation-only iosPreferred documentation edit was present before this overlay."
+        }
+      }
+    }
+  ],
+  "verification": {
+    "date": "2026-12-11",
+    "dart": "3.13.2",
+    "command": "dart test packages -r expanded",
+    "passed": 3017,
+    "failed": 0,
+    "scope": "all workspace packages",
+    "android": {
+      "debugApk": "passed",
+      "nativeSheetAppearanceTests": 5,
+      "testSdks": [
+        24,
+        34
+      ],
+      "runner": "Robolectric",
+      "note": "Native checks reused successfully built Flutter assets while signin_page.dart had an in-progress edit. Device interaction was not exercised."
+    }
+  },
+  "snapshotSha256Algorithm": "SHA-256 of path-sorted shasum -a 256 manifest for files under native, packages and tool, excluding .dart_tool, build, .git and .DS_Store."
+}
